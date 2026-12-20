@@ -74,4 +74,394 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0,
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 11px 8px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tab-btn.active {
+    background: #7c182f;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(124, 24, 47, 0.35);
+  }
+
+  /* Main White Card */
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+  .upi-pill {
+    display: inline-block;
+    background: #fdf2f4;
+    color: #7c182f;
+    font-family: monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  /* Inputs */
+  .form-group { margin-bottom: 14px; }
+  label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  label span.req { color: #dc2626; }
+  input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 11px;
+    font-size: 15px;
+    color: #0f172a;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus { border-color: #7c182f; }
+  .hint { font-size: 11px; color: #64748b; margin-top: 5px; line-height: 1.35; }
+
+  /* Notice Box */
+  .notice-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin: 14px 0 16px;
+  }
+  .notice-box h4 {
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+    color: #475569;
+    margin-bottom: 4px;
+  }
+  .notice-box p { font-size: 11.5px; color: #64748b; line-height: 1.4; }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    background: #7c182f;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-primary:disabled {
+    background: #c49aa4;
+    cursor: not-allowed;
+  }
+  .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+
+  .btn-reset {
+    display: block;
+    margin: 12px auto 0;
+    background: transparent;
+    border: none;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* QR Output Box */
+  .qr-result {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1.5px dashed #7c182f;
+    border-radius: 14px;
+    text-align: center;
+    background: #fdf2f4;
+  }
+  .qr-result img {
+    width: 210px;
+    height: 210px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin: 10px auto;
+    display: block;
+  }
+  .qr-upi {
+    font-family: monospace;
+    font-size: 12px;
+    color: #7c182f;
+    font-weight: 700;
+    word-break: break-all;
+    margin-top: 4px;
+  }
+
+  /* EMI Result Grid */
+  .emi-results {
+    margin-top: 16px;
+    background: #fdf2f4;
+    border: 1px solid #f2cbd4;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .emi-main {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e8bcc7;
+    margin-bottom: 12px;
+  }
+  .emi-main small { font-size: 11.5px; color: #64748b; }
+  .emi-main h2 { font-size: 28px; color: #7c182f; font-weight: 800; margin-top: 2px; }
+  .emi-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #334155;
+  }
+  .emi-row:last-child { margin-bottom: 0; font-weight: 700; color: #0f172a; }
+
+  /* Safety Banner */
+  .safety-banner {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hidden { display: none !important; }
+  .err-msg { color: #dc2626; font-size: 12px; margin-top: 6px; text-align: center; }
+</style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="app-bar">
+    <span>BFIL QR GENERATOR</span>
+    <span class="app-bar-badge">BFIL</span>
+  </div>
+
+  <!-- Hero Header -->
+  <div class="hero-header">
+    <div class="hero-icon">🏛️</div>
+    <div class="hero-text">
+      <h1>IndusInd Field Assistant</h1>
+      <p>Loan Repayment QR &amp; EMI Utility</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Tab Switcher -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tabQrBtn" onclick="switchTab('qr')">📱 Loan QR</button>
+      <button class="tab-btn" id="tabEmiBtn" onclick="switchTab('emi')">🧮 EMI Calculator</button>
+    </div>
+
+    <!-- TAB 1: LOAN QR GENERATOR -->
+    <div id="qrTab" class="card">
+      <div class="card-title">🏁 Generate a repayment QR</div>
+      <p class="card-desc">
+        Enter the loan account number — the UPI ID is built for you as
+        <span class="upi-pill">Indusloan...@induspay</span>.
+      </p>
+
+      <div class="form-group">
+        <label for="loanAcc">Loan Account Number <span class="req">*</span></label>
+        <input
+          type="tel"
+          id="loanAcc"
+          placeholder="16-Digit Account Number"
+          maxlength="16"
+          oninput="validateLoanInput()"
+        />
+        <div class="hint" id="accHint">Numbers only — exactly 16 digits, as printed on the loan statement.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="loanAmt">Amount in ₹ (optional)</label>
+        <input type="number" id="loanAmt" placeholder="₹ e.g. 5000" min="1" step="0.01" />
+        <div class="hint">Leave blank to let the payer enter the amount in their UPI app.</div>
+      </div>
+
+      <div class="notice-box">
+        <h4>ACCOUNT INPUT NOTICE</h4>
+        <p>Enter a valid 16-digit loan account number. Confirm the constructed UPI ID and payee name before sending any payment.</p>
+      </div>
+
+      <button class="btn-primary" id="genQrBtn" onclick="generateQR()" disabled>Generate QR Code</button>
+      <button class="btn-reset" onclick="resetQR()">↻ Reset</button>
+
+      <div id="qrResult" class="qr-result hidden">
+        <div style="font-size:12px; font-weight:700; color:#0f172a;">Scan with any UPI App</div>
+        <img id="qrImage" alt="UPI Repayment QR Code" />
+        <div class="qr-upi" id="qrUpiText"></div>
+        <div style="font-size:11.5px; color:#475569; margin-top:4px;" id="qrAmtText"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: EMI CALCULATOR -->
+    <div id="emiTab" class="card hidden">
+      <div class="card-title">🧮 Loan &amp; EMI Calculator</div>
+      <p class="card-desc">Calculate customer monthly installment, total interest, and gross repayment quickly.</p>
+
+      <div class="form-group">
+        <label for="principal">Loan Amount (Principal) <span class="req">*</span></label>
+        <input type="number" id="principal" placeholder="₹ e.g. 50000" min="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="rate">Annual Interest Rate (%) <span class="req">*</span></label>
+        <input type="number" id="rate" placeholder="e.g. 18.5" min="0" step="0.1" />
+      </div>
+
+      <div class="form-group">
+        <label for="tenure">Tenure (In Months) <span class="req">*</span></label>
+        <input type="number" id="tenure" placeholder="e.g. 12 or 24" min="1" />
+      </div>
+
+      <button class="btn-primary" onclick="calculateEMI()">Calculate Installment</button>
+      <div id="emiErr" class="err-msg"></div>
+
+      <div id="emiResult" class="emi-results hidden">
+        <div class="emi-main">
+          <small>Monthly Installment (EMI)</small>
+          <h2 id="resEmi">₹0</h2>
+        </div>
+        <div class="emi-row">
+          <span>Principal Amount</span>
+          <span id="resPrincipal">₹0</span>
+        </div>
+        <div class="emi-row">
+          <span>Total Interest</span>
+          <span id="resInterest">₹0</span>
+        </div>
+        <div class="emi-row">
+          <span>Gross Repayment</span>
+          <span id="resTotal">₹0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safety Banner -->
+    <div class="safety-banner">
+      <span>🛡️</span>
+      <span>Verify payee name and loan details in your UPI app before paying</span>
+    </div>
+  </div>
+
+<script>
+  function switchTab(tab) {
+    const isQr = tab === 'qr';
+    document.getElementById('qrTab').classList.toggle('hidden', !isQr);
+    document.getElementById('emiTab').classList.toggle('hidden', isQr);
+    document.getElementById('tabQrBtn').classList.toggle('active', isQr);
+    document.getElementById('tabEmiBtn').classList.toggle('active', !isQr);
+  }
+
+  function validateLoanInput() {
+    const input = document.getElementById('loanAcc');
+    input.value = input.value.replace(/\D/g, '').slice(0, 16);
+    const len = input.value.length;
+    document.getElementById('genQrBtn').disabled = len !== 16;
+    document.getElementById('accHint').textContent =
+      len === 16
+        ? 'Valid 16-digit account number ready.'
+        : `Entered ${len}/16 digits — numbers only, as printed on the loan statement.`;
+  }
+
+  function generateQR() {
+    const acc = document.getElementById('loanAcc').value.trim();
+    const amt = document.getElementById('loanAmt').value.trim();
+    if (acc.length !== 16) return;
+
+    const upiId = `Indusloan${acc}@induspay`;
+    let upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('IndusInd Loan Repayment')}&cu=INR`;
+    if (amt && parseFloat(amt) > 0) {
+      upiUrl += `&am=${encodeURIComponent(parseFloat(amt).toFixed(2))}`;
+    }
+
+    const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUrl)}`;
+    document.getElementById('qrImage').src = qrApi;
+    document.getElementById('qrUpiText').textContent = upiId;
+    document.getElementById('qrAmtText').textContent =
+      amt && parseFloat(amt) > 0 ? `Amount: ₹${parseFloat(amt).toFixed(2)}` : 'Amount: Open (enter in UPI app)';
+    document.getElementById('qrResult').classList.remove('hidden');
+  }
+
+  function resetQR() {
+    document.getElementById('loanAcc').value = '';
+    document.getElementById('loanAmt').value = '';
+    document.getElementById('qrResult').classList.add('hidden');
+    validateLoanInput();
+  }
+
+  function calculateEMI() {
+    const P = parseFloat(document.getElementById('principal').value);
+    const annualRate = parseFloat(document.getElementById('rate').value);
+    const N = parseInt(document.getElementById('tenure').value, 10);
+    const errEl = document.getElementById('emiErr');
+
+    if (!P || P <= 0 || isNaN(annualRate) || annualRate < 0 || !N || N <= 0) {
+      errEl.textContent = 'Please enter valid principal, interest rate, and tenure.';
+      document.getElementById('emiResult').classList.add('hidden');
+      return;
+    }
+    errEl.textContent = '';
+
+    let emi;
+    if (annualRate === 0) {
+      emi = P / N;
+    } else {
+      const r = annualRate / 12 / 100;
+      emi = (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
+    }
+
+    const total = emi * N;
+    const interest = total - P;
+
+    const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    document.getElementById('resEmi').textContent = fmt(emi);
+    document.getElementById('resPrincipal').textContent = fmt(P);
+    document.getElementById('resInterest').textContent = fmt(interest);
+    document.getElementById('resTotal').textContent = fmt(total);
+    document.getElementById('emiResult').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
