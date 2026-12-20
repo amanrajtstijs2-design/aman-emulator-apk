@@ -1,272 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>BFIL QR Generator • IndusInd Field Assistant</title>
+<title>BFIL QR Generator • Loan Card PDF</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  body {
-    background: #f1f5f9;
-    color: #1e293b;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+  body { background: #f1f5f9; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
 
   /* Top App Bar */
   .app-bar {
-    background: #141414;
-    color: #ffffff;
-    padding: 12px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
+    background: #141414; color: #ffffff; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.4px;
   }
-  .app-bar-badge {
-    background: #7c182f;
-    color: #fff;
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 6px;
-    font-weight: 800;
-  }
+  .app-bar-badge { background: #7c182f; color: #fff; font-size: 10px; padding: 3px 8px; border-radius: 6px; font-weight: 800; }
 
   /* Maroon Hero Header */
   .hero-header {
     background: linear-gradient(135deg, #7c182f 0%, #5c1022 100%);
-    color: #ffffff;
-    padding: 18px 16px 34px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    color: #ffffff; padding: 18px 16px 34px;
+    display: flex; align-items: center; gap: 12px;
   }
   .hero-icon {
-    width: 44px;
-    height: 44px;
-    background: rgba(255, 255, 255, 0.16);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    flex-shrink: 0;
+    width: 44px; height: 44px; background: rgba(255, 255, 255, 0.16);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
   }
   .hero-text h1 { font-size: 18px; font-weight: 700; }
   .hero-text p { font-size: 12px; opacity: 0.88; margin-top: 2px; }
 
-  .container {
-    padding: 0 14px 28px;
-    max-width: 480px;
-    width: 100%;
-    margin: -22px auto 0;
-    flex: 1;
-  }
+  .container { padding: 0 12px 28px; max-width: 520px; width: 100%; margin: -22px auto 0; flex: 1; }
 
-  /* Tab Switcher */
+  /* Tab Switcher (3 Tabs) */
   .tab-bar {
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 4px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-    margin-bottom: 16px;
+    background: #ffffff; border-radius: 14px; padding: 4px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); margin-bottom: 16px;
   }
   .tab-btn {
-    border: none;
-    background: transparent;
-    color: #475569;
-    padding: 11px 8px;
-    border-radius: 10px;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    border: none; background: transparent; color: #475569; padding: 10px 4px;
+    border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
   }
-  .tab-btn.active {
-    background: #7c182f;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(124, 24, 47, 0.35);
-  }
+  .tab-btn.active { background: #7c182f; color: #ffffff; box-shadow: 0 2px 8px rgba(124, 24, 47, 0.35); }
 
-  /* Main White Card */
+  /* Cards */
   .card {
-    background: #ffffff;
-    border-radius: 18px;
-    padding: 20px 18px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
-    margin-bottom: 14px;
+    background: #ffffff; border-radius: 18px; padding: 18px 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07); margin-bottom: 14px;
   }
-  .card-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .card-desc {
-    font-size: 12.5px;
-    color: #64748b;
-    line-height: 1.45;
-    margin-bottom: 16px;
-  }
-  .upi-pill {
-    display: inline-block;
-    background: #fdf2f4;
-    color: #7c182f;
-    font-family: monospace;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 6px;
-  }
+  .card-title { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 5px; display: flex; align-items: center; gap: 7px; }
+  .card-desc { font-size: 12px; color: #64748b; line-height: 1.45; margin-bottom: 14px; }
+  .upi-pill { display: inline-block; background: #fdf2f4; color: #7c182f; font-family: monospace; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
 
-  /* Inputs */
-  .form-group { margin-bottom: 14px; }
-  label {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #334155;
-    margin-bottom: 6px;
-  }
+  /* Form Elements */
+  .form-group { margin-bottom: 11px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  label { display: block; font-size: 11.5px; font-weight: 600; color: #334155; margin-bottom: 4px; }
   label span.req { color: #dc2626; }
   input {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 11px;
-    font-size: 15px;
-    color: #0f172a;
-    background: #ffffff;
-    outline: none;
-    transition: border-color 0.2s;
+    width: 100%; padding: 11px 12px; border: 1.5px solid #e2e8f0;
+    border-radius: 10px; font-size: 13.5px; color: #0f172a; background: #ffffff; outline: none;
   }
   input:focus { border-color: #7c182f; }
-  .hint { font-size: 11px; color: #64748b; margin-top: 5px; line-height: 1.35; }
-
-  /* Notice Box */
-  .notice-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 11px;
-    padding: 11px 12px;
-    margin: 14px 0 16px;
-  }
-  .notice-box h4 {
-    font-size: 10.5px;
-    letter-spacing: 0.5px;
-    color: #475569;
-    margin-bottom: 4px;
-  }
-  .notice-box p { font-size: 11.5px; color: #64748b; line-height: 1.4; }
+  .hint { font-size: 11px; color: #64748b; margin-top: 4px; }
 
   /* Buttons */
   .btn-primary {
-    width: 100%;
-    background: #7c182f;
-    color: #ffffff;
-    border: none;
-    padding: 14px;
-    border-radius: 12px;
-    font-size: 14.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.1s;
+    width: 100%; background: #7c182f; color: #ffffff; border: none; padding: 13px;
+    border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 4px;
   }
-  .btn-primary:disabled {
-    background: #c49aa4;
-    cursor: not-allowed;
+  .btn-primary:disabled { background: #c49aa4; cursor: not-allowed; }
+  .btn-download {
+    width: 100%; background: #065f46; color: #ffffff; border: none; padding: 12px 14px;
+    border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; margin-top: 10px;
   }
-  .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+  .btn-reset { display: block; margin: 10px auto 0; background: transparent; border: none; color: #475569; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 
-  .btn-reset {
-    display: block;
-    margin: 12px auto 0;
-    background: transparent;
-    border: none;
-    color: #475569;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
+  /* QR & Calc Outputs */
+  .qr-result, .calc-results {
+    margin-top: 16px; padding: 14px; border: 1.5px dashed #7c182f;
+    border-radius: 14px; background: #fdf2f4;
   }
+  .qr-result { text-align: center; }
+  .qr-result img { width: 200px; height: 200px; background: #fff; padding: 6px; border-radius: 10px; margin: 8px auto; display: block; }
+  .qr-upi { font-family: monospace; font-size: 12px; color: #7c182f; font-weight: 700; word-break: break-all; }
 
-  /* QR Output Box */
-  .qr-result {
-    margin-top: 18px;
-    padding: 16px;
-    border: 1.5px dashed #7c182f;
-    border-radius: 14px;
-    text-align: center;
-    background: #fdf2f4;
-  }
-  .qr-result img {
-    width: 210px;
-    height: 210px;
-    background: #fff;
-    padding: 8px;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-    margin: 10px auto;
-    display: block;
-  }
-  .qr-upi {
-    font-family: monospace;
-    font-size: 12px;
-    color: #7c182f;
-    font-weight: 700;
-    word-break: break-all;
-    margin-top: 4px;
-  }
+  .calc-highlight { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e8bcc7; }
+  .hl-box { background: #fff; border-radius: 10px; padding: 9px 6px; text-align: center; border: 1px solid #f2cbd4; }
+  .hl-box small { font-size: 10px; color: #64748b; display: block; }
+  .hl-box h3 { font-size: 18px; color: #7c182f; font-weight: 800; }
+  .calc-row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; color: #334155; }
+  .calc-row strong { color: #0f172a; }
+  .calc-divider { border: none; border-top: 1px dashed #e2b8c3; margin: 7px 0; }
 
-  /* EMI Result Grid */
-  .emi-results {
-    margin-top: 16px;
-    background: #fdf2f4;
-    border: 1px solid #f2cbd4;
-    border-radius: 14px;
-    padding: 14px;
+  /* Printable Loan Card Preview */
+  .loan-card-sheet {
+    margin-top: 14px; background: #ffffff; border: 1.5px solid #334155;
+    padding: 12px; border-radius: 6px; color: #000000; font-size: 10.5px;
   }
-  .emi-main {
-    text-align: center;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e8bcc7;
-    margin-bottom: 12px;
-  }
-  .emi-main small { font-size: 11.5px; color: #64748b; }
-  .emi-main h2 { font-size: 28px; color: #7c182f; font-weight: 800; margin-top: 2px; }
-  .emi-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    margin-bottom: 6px;
-    color: #334155;
-  }
-  .emi-row:last-child { margin-bottom: 0; font-weight: 700; color: #0f172a; }
+  .lc-header { text-align: center; border-bottom: 2px solid #7c182f; padding-bottom: 6px; margin-bottom: 8px; }
+  .lc-header h2 { font-size: 14px; color: #7c182f; }
+  .lc-header p { font-size: 11px; font-weight: 700; margin-top: 2px; }
+  .lc-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-weight: 600; font-size: 10.5px; }
+  .lc-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  .lc-table th, .lc-table td { border: 1px solid #475569; padding: 4px 5px; text-align: left; font-size: 10px; }
+  .lc-table th { background: #f1f5f9; font-weight: 700; }
+  .lc-sched-wrap { max-height: 280px; overflow-y: auto; border: 1px solid #cbd5e1; }
+  .lc-table.sched th, .lc-table.sched td { text-align: center; padding: 3px 2px; font-size: 9.5px; }
 
-  /* Safety Banner */
   .safety-banner {
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    color: #065f46;
-    border-radius: 12px;
-    padding: 11px 13px;
-    font-size: 12px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    border-radius: 12px; padding: 10px 12px; font-size: 11.5px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
   }
-
   .hidden { display: none !important; }
   .err-msg { color: #dc2626; font-size: 12px; margin-top: 6px; text-align: center; }
+
+  /* Print / Save as PDF CSS */
+  @media print {
+    body { background: #ffffff; }
+    .app-bar, .hero-header, .tab-bar, .no-print, .safety-banner { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .card { box-shadow: none; padding: 0; margin: 0; }
+    .loan-card-sheet { border: 1px solid #000; border-radius: 0; margin: 0; }
+    .lc-sched-wrap { max-height: none; overflow: visible; border: none; }
+  }
 </style>
 </head>
 <body>
@@ -282,7 +140,7 @@
     <div class="hero-icon">🏛️</div>
     <div class="hero-text">
       <h1>IndusInd Field Assistant</h1>
-      <p>Loan Repayment QR &amp; EMI Utility</p>
+      <p>QR Generator • Weekly Calc • Loan Card PDF</p>
     </div>
   </div>
 
@@ -290,38 +148,27 @@
     <!-- Tab Switcher -->
     <div class="tab-bar">
       <button class="tab-btn active" id="tabQrBtn" onclick="switchTab('qr')">📱 Loan QR</button>
-      <button class="tab-btn" id="tabEmiBtn" onclick="switchTab('emi')">🧮 EMI Calculator</button>
+      <button class="tab-btn" id="tabCalcBtn" onclick="switchTab('calc')">📅 Weekly Calc</button>
+      <button class="tab-btn" id="tabCardBtn" onclick="switchTab('card')">📄 Loan Card</button>
     </div>
 
     <!-- TAB 1: LOAN QR GENERATOR -->
     <div id="qrTab" class="card">
       <div class="card-title">🏁 Generate a repayment QR</div>
       <p class="card-desc">
-        Enter the loan account number — the UPI ID is built for you as
-        <span class="upi-pill">Indusloan...@induspay</span>.
+        Enter 16-digit loan account number — UPI ID:
+        <span class="upi-pill">Indusloan...@induspay</span>
       </p>
 
       <div class="form-group">
         <label for="loanAcc">Loan Account Number <span class="req">*</span></label>
-        <input
-          type="tel"
-          id="loanAcc"
-          placeholder="16-Digit Account Number"
-          maxlength="16"
-          oninput="validateLoanInput()"
-        />
-        <div class="hint" id="accHint">Numbers only — exactly 16 digits, as printed on the loan statement.</div>
+        <input type="tel" id="loanAcc" placeholder="16-Digit Account Number" maxlength="16" oninput="validateLoanInput()" />
+        <div class="hint" id="accHint">Numbers only — exactly 16 digits.</div>
       </div>
 
       <div class="form-group">
         <label for="loanAmt">Amount in ₹ (optional)</label>
-        <input type="number" id="loanAmt" placeholder="₹ e.g. 5000" min="1" step="0.01" />
-        <div class="hint">Leave blank to let the payer enter the amount in their UPI app.</div>
-      </div>
-
-      <div class="notice-box">
-        <h4>ACCOUNT INPUT NOTICE</h4>
-        <p>Enter a valid 16-digit loan account number. Confirm the constructed UPI ID and payee name before sending any payment.</p>
+        <input type="number" id="loanAmt" placeholder="₹ e.g. 550" min="1" step="0.01" />
       </div>
 
       <button class="btn-primary" id="genQrBtn" onclick="generateQR()" disabled>Generate QR Code</button>
@@ -329,51 +176,185 @@
 
       <div id="qrResult" class="qr-result hidden">
         <div style="font-size:12px; font-weight:700; color:#0f172a;">Scan with any UPI App</div>
-        <img id="qrImage" alt="UPI Repayment QR Code" />
+        <img id="qrImage" crossorigin="anonymous" alt="UPI QR Code" />
         <div class="qr-upi" id="qrUpiText"></div>
         <div style="font-size:11.5px; color:#475569; margin-top:4px;" id="qrAmtText"></div>
+        <button class="btn-download" onclick="downloadQR()">⬇️ Download QR Code</button>
       </div>
     </div>
 
-    <!-- TAB 2: EMI CALCULATOR -->
-    <div id="emiTab" class="card hidden">
-      <div class="card-title">🧮 Loan &amp; EMI Calculator</div>
-      <p class="card-desc">Calculate customer monthly installment, total interest, and gross repayment quickly.</p>
+    <!-- TAB 2: WEEKLY CALCULATOR -->
+    <div id="calcTab" class="card hidden">
+      <div class="card-title">📅 Weekly Loan Calculator</div>
+      <p class="card-desc">Insurance, Total Interest aur Interest % nikalne ke liye details dalein.</p>
 
-      <div class="form-group">
-        <label for="principal">Loan Amount (Principal) <span class="req">*</span></label>
-        <input type="number" id="principal" placeholder="₹ e.g. 50000" min="1" />
+      <div class="row-2">
+        <div class="form-group">
+          <label for="passAmt">Pass Hua Amount (₹)</label>
+          <input type="number" id="passAmt" placeholder="e.g. 34820" />
+        </div>
+        <div class="form-group">
+          <label for="gotAmt">Member ko Mila (₹)</label>
+          <input type="number" id="gotAmt" placeholder="e.g. 33709" />
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="rate">Annual Interest Rate (%) <span class="req">*</span></label>
-        <input type="number" id="rate" placeholder="e.g. 18.5" min="0" step="0.1" />
+      <div class="row-2">
+        <div class="form-group">
+          <label for="weeklyAmt">Weekly Kist (₹)</label>
+          <input type="number" id="weeklyAmt" placeholder="e.g. 550" />
+        </div>
+        <div class="form-group">
+          <label for="totalWeeks">Total Weeks</label>
+          <input type="number" id="totalWeeks" placeholder="e.g. 75" />
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="tenure">Tenure (In Months) <span class="req">*</span></label>
-        <input type="number" id="tenure" placeholder="e.g. 12 or 24" min="1" />
+      <button class="btn-primary" onclick="calculateWeekly()">Calculate Details</button>
+      <div id="calcErr" class="err-msg"></div>
+
+      <div id="calcResult" class="calc-results hidden">
+        <div class="calc-highlight">
+          <div class="hl-box"><small>Insurance / Deduction</small><h3 id="resInsurance">₹0</h3></div>
+          <div class="hl-box"><small>Total Interest (%)</small><h3 id="resRate">0%</h3></div>
+        </div>
+        <div class="calc-row"><span>Pass Hua Amount</span><strong id="resPass">₹0</strong></div>
+        <div class="calc-row"><span>Member ko Mila</span><strong id="resGot">₹0</strong></div>
+        <hr class="calc-divider" />
+        <div class="calc-row"><span>Weekly Kist × Weeks</span><strong id="resFormula">₹0 × 0</strong></div>
+        <div class="calc-row"><span>Total Repayment</span><strong id="resTotalPay">₹0</strong></div>
+        <div class="calc-row"><span>Total Interest (Byaj)</span><strong id="resInterestAmt" style="color:#7c182f;">₹0</strong></div>
+        <div class="calc-row"><span>Annual Flat %</span><strong id="resAnnualPct">0% / yr</strong></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MEMBER LOAN CARD PDF GENERATOR -->
+    <div id="cardTab" class="card hidden">
+      <div class="no-print">
+        <div class="card-title">📄 Member Loan Card (PDF)</div>
+        <p class="card-desc">पुनर्भुगतान की समय-सारणी banane ke liye member ki details bharein aur PDF save/print karein.</p>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="lcName">ग्राहक का नाम (Name)</label>
+            <input type="text" id="lcName" placeholder="e.g. Vidhya Kumari" />
+          </div>
+          <div class="form-group">
+            <label for="lcCode">ग्राहक का कोड (Code)</label>
+            <input type="text" id="lcCode" placeholder="e.g. W5:01:084:02:021" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="lcCustId">ग्राहक आईडी (ID)</label>
+            <input type="text" id="lcCustId" placeholder="e.g. 411..." />
+          </div>
+          <div class="form-group">
+            <label for="lcAcc">ऋण खाता संख्या (Loan A/c)</label>
+            <input type="text" id="lcAcc" placeholder="e.g. 6111450003689673" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="lcProd">उत्पाद का नाम (Product)</label>
+            <input type="text" id="lcProd" value="MFI - 1" />
+          </div>
+          <div class="form-group">
+            <label for="lcDate">अदायगी तिथि (Start Date)</label>
+            <input type="date" id="lcDate" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="lcAmt">ऋण राशि (Sanctioned ₹)</label>
+            <input type="number" id="lcAmt" placeholder="e.g. 34820" />
+          </div>
+          <div class="form-group">
+            <label for="lcNetAmt">शुद्ध अदायगी (Net ₹)</label>
+            <input type="number" id="lcNetAmt" placeholder="e.g. 33709" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="lcRate">ब्याज दर % (Annual)</label>
+            <input type="number" id="lcRate" placeholder="e.g. 24.00" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="lcWeeks">किस्तों की संख्या (Weeks)</label>
+            <input type="number" id="lcWeeks" placeholder="e.g. 75" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="lcIns">बीमा प्रीमियम (₹)</label>
+            <input type="number" id="lcIns" placeholder="e.g. 700" />
+          </div>
+          <div class="form-group">
+            <label for="lcNominee">नामांकित व्यक्ति (Nominee)</label>
+            <input type="text" id="lcNominee" placeholder="e.g. Jitendar Kumar" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="lcFee">प्रोसेसिंग शुल्क (₹)</label>
+            <input type="number" id="lcFee" placeholder="e.g. 411" />
+          </div>
+          <div class="form-group">
+            <label for="lcEmi">साप्ताहिक किस्त (EMI ₹)</label>
+            <input type="number" id="lcEmi" placeholder="e.g. 550" />
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="generateLoanCard()">Generate Loan Card Preview</button>
       </div>
 
-      <button class="btn-primary" onclick="calculateEMI()">Calculate Installment</button>
-      <div id="emiErr" class="err-msg"></div>
+      <!-- Preview & Printable Sheet -->
+      <div id="lcPreview" class="hidden">
+        <div class="loan-card-sheet" id="printableCard">
+          <div class="lc-header">
+            <h2>BHARAT FINANCIAL INCLUSION LTD.</h2>
+            <p>पुनर्भुगतान की समय-सारणी (Loan Repayment Schedule)</p>
+          </div>
+          <div class="lc-meta">
+            <span>ग्राहक का नाम: <b id="outName"></b></span>
+            <span>ग्राहक का कोड: <b id="outCode"></b></span>
+            <span>ग्राहक आईडी: <b id="outCustId"></b></span>
+          </div>
 
-      <div id="emiResult" class="emi-results hidden">
-        <div class="emi-main">
-          <small>Monthly Installment (EMI)</small>
-          <h2 id="resEmi">₹0</h2>
+          <table class="lc-table">
+            <tr><th>ऋण खाता संख्या</th><td id="outAcc"></td><th>उत्पाद का नाम</th><td id="outProd"></td></tr>
+            <tr><th>ऋण राशि / शुद्ध अदायगी</th><td id="outAmtNet"></td><th>अदायगी तिथि</th><td id="outDate"></td></tr>
+            <tr><th>आवृत्ति / किस्तों की संख्या</th><td id="outFreq"></td><th>ब्याज दर (%)</th><td id="outRate"></td></tr>
+            <tr><th>साप्ताहिक किस्त</th><td id="outEmi"></td><th>बीमा / नामांकित</th><td id="outInsNom"></td></tr>
+            <tr><th>प्रोसेसिंग शुल्क</th><td id="outFee"></td><th>UPI ID</th><td id="outUpi" style="font-family:monospace;font-size:9px;"></td></tr>
+          </table>
+
+          <div class="lc-sched-wrap">
+            <table class="lc-table sched">
+              <thead>
+                <tr>
+                  <th>किस्त सं.</th>
+                  <th>तिथि</th>
+                  <th>किस्त (₹)</th>
+                  <th>मूल राशि (₹)</th>
+                  <th>ब्याज (₹)</th>
+                  <th>बकाया मूल (₹)</th>
+                  <th>हस्ताक्षर</th>
+                </tr>
+              </thead>
+              <tbody id="outSchedule"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="emi-row">
-          <span>Principal Amount</span>
-          <span id="resPrincipal">₹0</span>
-        </div>
-        <div class="emi-row">
-          <span>Total Interest</span>
-          <span id="resInterest">₹0</span>
-        </div>
-        <div class="emi-row">
-          <span>Gross Repayment</span>
-          <span id="resTotal">₹0</span>
+
+        <div class="no-print">
+          <button class="btn-download" onclick="window.print()">🖨️ Download / Print Loan Card PDF</button>
         </div>
       </div>
     </div>
@@ -386,12 +367,15 @@
   </div>
 
 <script>
+  let currentQrUrl = '', currentAcc = '', currentAmt = '';
+
   function switchTab(tab) {
-    const isQr = tab === 'qr';
-    document.getElementById('qrTab').classList.toggle('hidden', !isQr);
-    document.getElementById('emiTab').classList.toggle('hidden', isQr);
-    document.getElementById('tabQrBtn').classList.toggle('active', isQr);
-    document.getElementById('tabEmiBtn').classList.toggle('active', !isQr);
+    document.getElementById('qrTab').classList.toggle('hidden', tab !== 'qr');
+    document.getElementById('calcTab').classList.toggle('hidden', tab !== 'calc');
+    document.getElementById('cardTab').classList.toggle('hidden', tab !== 'card');
+    document.getElementById('tabQrBtn').classList.toggle('active', tab === 'qr');
+    document.getElementById('tabCalcBtn').classList.toggle('active', tab === 'calc');
+    document.getElementById('tabCardBtn').classList.toggle('active', tab === 'card');
   }
 
   function validateLoanInput() {
@@ -399,68 +383,123 @@
     input.value = input.value.replace(/\D/g, '').slice(0, 16);
     const len = input.value.length;
     document.getElementById('genQrBtn').disabled = len !== 16;
-    document.getElementById('accHint').textContent =
-      len === 16
-        ? 'Valid 16-digit account number ready.'
-        : `Entered ${len}/16 digits — numbers only, as printed on the loan statement.`;
+    document.getElementById('accHint').textContent = len === 16 ? 'Valid 16-digit account number ready.' : `Entered ${len}/16 digits.`;
   }
 
   function generateQR() {
     const acc = document.getElementById('loanAcc').value.trim();
     const amt = document.getElementById('loanAmt').value.trim();
     if (acc.length !== 16) return;
-
     const upiId = `Indusloan${acc}@induspay`;
     let upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('IndusInd Loan Repayment')}&cu=INR`;
-    if (amt && parseFloat(amt) > 0) {
-      upiUrl += `&am=${encodeURIComponent(parseFloat(amt).toFixed(2))}`;
-    }
-
-    const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUrl)}`;
-    document.getElementById('qrImage').src = qrApi;
+    if (amt && parseFloat(amt) > 0) upiUrl += `&am=${encodeURIComponent(parseFloat(amt).toFixed(2))}`;
+    currentAcc = acc; currentAmt = amt && parseFloat(amt) > 0 ? parseFloat(amt).toFixed(2) : '';
+    currentQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(upiUrl)}`;
+    document.getElementById('qrImage').src = currentQrUrl;
     document.getElementById('qrUpiText').textContent = upiId;
-    document.getElementById('qrAmtText').textContent =
-      amt && parseFloat(amt) > 0 ? `Amount: ₹${parseFloat(amt).toFixed(2)}` : 'Amount: Open (enter in UPI app)';
+    document.getElementById('qrAmtText').textContent = currentAmt ? `Amount: ₹${currentAmt}` : 'Amount: Open';
     document.getElementById('qrResult').classList.remove('hidden');
   }
 
-  function resetQR() {
-    document.getElementById('loanAcc').value = '';
-    document.getElementById('loanAmt').value = '';
-    document.getElementById('qrResult').classList.add('hidden');
-    validateLoanInput();
+  function downloadQR() {
+    if (!currentQrUrl) return;
+    const img = document.getElementById('qrImage');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 420; canvas.height = 500;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 420, 500);
+    ctx.fillStyle = '#7c182f'; ctx.fillRect(0, 0, 420, 52);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('IndusInd Loan Repayment QR', 210, 33);
+    try {
+      ctx.drawImage(img, 50, 74, 320, 320);
+      ctx.fillStyle = '#7c182f'; ctx.font = 'bold 14px monospace';
+      ctx.fillText(`Indusloan${currentAcc}@induspay`, 210, 428);
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 15px sans-serif';
+      ctx.fillText(currentAmt ? `Amount: ₹${currentAmt}` : 'Amount: Open', 210, 458);
+      const a = document.createElement('a');
+      a.download = `BFIL_QR_${currentAcc}.png`; a.href = canvas.toDataURL('image/png'); a.click();
+    } catch { window.open(currentQrUrl, '_blank'); }
   }
 
-  function calculateEMI() {
-    const P = parseFloat(document.getElementById('principal').value);
-    const annualRate = parseFloat(document.getElementById('rate').value);
-    const N = parseInt(document.getElementById('tenure').value, 10);
-    const errEl = document.getElementById('emiErr');
+  function resetQR() {
+    document.getElementById('loanAcc').value = ''; document.getElementById('loanAmt').value = '';
+    document.getElementById('qrResult').classList.add('hidden'); validateLoanInput();
+  }
 
-    if (!P || P <= 0 || isNaN(annualRate) || annualRate < 0 || !N || N <= 0) {
-      errEl.textContent = 'Please enter valid principal, interest rate, and tenure.';
-      document.getElementById('emiResult').classList.add('hidden');
-      return;
+  function calculateWeekly() {
+    const passAmt = parseFloat(document.getElementById('passAmt').value);
+    const gotAmt = parseFloat(document.getElementById('gotAmt').value);
+    const weeklyAmt = parseFloat(document.getElementById('weeklyAmt').value);
+    const weeks = parseInt(document.getElementById('totalWeeks').value, 10);
+    if (!passAmt || isNaN(gotAmt) || !weeklyAmt || !weeks) {
+      document.getElementById('calcErr').textContent = 'Please fill all 4 boxes.'; return;
     }
-    errEl.textContent = '';
-
-    let emi;
-    if (annualRate === 0) {
-      emi = P / N;
-    } else {
-      const r = annualRate / 12 / 100;
-      emi = (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
-    }
-
-    const total = emi * N;
-    const interest = total - P;
-
+    document.getElementById('calcErr').textContent = '';
+    const ins = passAmt - gotAmt, tot = weeklyAmt * weeks, intr = tot - passAmt;
+    const pct = (intr / passAmt) * 100, annPct = pct / (weeks / 52);
     const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
-    document.getElementById('resEmi').textContent = fmt(emi);
-    document.getElementById('resPrincipal').textContent = fmt(P);
-    document.getElementById('resInterest').textContent = fmt(interest);
-    document.getElementById('resTotal').textContent = fmt(total);
-    document.getElementById('emiResult').classList.remove('hidden');
+    document.getElementById('resInsurance').textContent = fmt(ins);
+    document.getElementById('resRate').textContent = pct.toFixed(1) + '%';
+    document.getElementById('resPass').textContent = fmt(passAmt);
+    document.getElementById('resGot').textContent = fmt(gotAmt);
+    document.getElementById('resFormula').textContent = `${fmt(weeklyAmt)} × ${weeks}`;
+    document.getElementById('resTotalPay').textContent = fmt(tot);
+    document.getElementById('resInterestAmt').textContent = fmt(intr);
+    document.getElementById('resAnnualPct').textContent = annPct.toFixed(2) + '% / yr';
+    document.getElementById('calcResult').classList.remove('hidden');
+  }
+
+  function generateLoanCard() {
+    const name = document.getElementById('lcName').value || '-';
+    const code = document.getElementById('lcCode').value || '-';
+    const custId = document.getElementById('lcCustId').value || '-';
+    const acc = document.getElementById('lcAcc').value.trim() || '-';
+    const prod = document.getElementById('lcProd').value || 'MFI - 1';
+    const amt = parseFloat(document.getElementById('lcAmt').value) || 0;
+    const netAmt = parseFloat(document.getElementById('lcNetAmt').value) || amt;
+    const rate = parseFloat(document.getElementById('lcRate').value) || 0;
+    const weeks = parseInt(document.getElementById('lcWeeks').value, 10) || 0;
+    const ins = document.getElementById('lcIns').value || '0';
+    const nominee = document.getElementById('lcNominee').value || '-';
+    const fee = document.getElementById('lcFee').value || '0';
+    let emi = parseFloat(document.getElementById('lcEmi').value) || 0;
+    const startVal = document.getElementById('lcDate').value;
+
+    document.getElementById('outName').textContent = name;
+    document.getElementById('outCode').textContent = code;
+    document.getElementById('outCustId').textContent = custId;
+    document.getElementById('outAcc').textContent = acc;
+    document.getElementById('outProd').textContent = prod;
+    document.getElementById('outAmtNet').textContent = `₹${amt} / ₹${netAmt}`;
+    document.getElementById('outDate').textContent = startVal || '-';
+    document.getElementById('outFreq').textContent = `Weekly / ${weeks}`;
+    document.getElementById('outRate').textContent = `${rate}%`;
+    document.getElementById('outInsNom').textContent = `₹${ins} / ${nominee}`;
+    document.getElementById('outFee').textContent = `₹${fee}`;
+    document.getElementById('outUpi').textContent = acc.length >= 10 ? `Indusloan${acc}@induspay` : '-';
+
+    // Weekly reducing balance schedule
+    const r = rate / 52 / 100;
+    if (!emi && amt > 0 && weeks > 0) {
+      emi = r > 0 ? Math.round((amt * r * Math.pow(1 + r, weeks)) / (Math.pow(1 + r, weeks) - 1)) : Math.round(amt / weeks);
+    }
+    document.getElementById('outEmi').textContent = `₹${emi}`;
+
+    let bal = amt;
+    let dt = startVal ? new Date(startVal) : new Date();
+    let rows = '';
+    for (let i = 1; i <= weeks; i++) {
+      dt.setDate(dt.getDate() + 7);
+      const interest = Math.round(bal * r);
+      let principal = Math.round(emi - interest);
+      if (i === weeks || principal > bal) principal = Math.round(bal);
+      bal = Math.max(0, Math.round(bal - principal));
+      const dStr = dt.toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: '2-digit' });
+      rows += `<tr><td>${i}</td><td>${dStr}</td><td>${principal + interest}</td><td>${principal}</td><td>${interest}</td><td>${bal}</td><td></td></tr>`;
+    }
+    document.getElementById('outSchedule').innerHTML = rows;
+    document.getElementById('lcPreview').classList.remove('hidden');
   }
 </script>
 </body>
