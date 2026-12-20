@@ -14,7 +14,7 @@
     position: relative;
   }
 
-  /* Animated Weather Canvas Background (Clouds, Rain & Ambient Glow) */
+  /* Animated Weather Canvas Background */
   #weatherCanvas {
     position: fixed;
     inset: 0;
@@ -53,9 +53,13 @@
   .container {
     position: relative;
     z-index: 2;
-    padding: 20px 16px 32px;
+    padding: 18px 16px 32px;
     max-width: 480px;
     margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   /* Top Weather + Status Bar */
@@ -71,17 +75,17 @@
     margin-bottom: 18px;
   }
   .brand h1 {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: 0.5px;
     background: linear-gradient(90deg, #22d3ee, #34d399);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .brand p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  .brand p { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
   .weather-pill {
     text-align: right;
-    font-size: 11px;
+    font-size: 10.5px;
     color: #e2e8f0;
   }
   .weather-pill span {
@@ -95,37 +99,63 @@
   .card {
     background: rgba(15, 23, 42, 0.62);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(56, 189, 248, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.22);
     border-radius: 20px;
     padding: 18px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   }
   .card-title {
     font-size: 13px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.4px;
+  }
+  .sub-text {
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+  }
+  .badge {
+    font-size: 9.5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
     font-weight: 700;
-    color: #cbd5e1;
-    margin-bottom: 12px;
+  }
+  .badge-amber {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+  .badge-cyan {
+    background: rgba(34, 211, 238, 0.16);
+    color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.4);
+  }
+
+  /* Profile Header (User Dashboard) */
+  .profile-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .badge {
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 99px;
-    background: rgba(16, 185, 129, 0.2);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.4);
-  }
+  .profile-info h3 { font-size: 14px; color: #38bdf8; }
+  .profile-info p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
 
   /* Inputs & Buttons */
   input {
     width: 100%;
     padding: 12px 14px;
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    background: rgba(2, 6, 23, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(2, 6, 23, 0.72);
     color: #f8fafc;
     font-size: 13px;
     margin-bottom: 10px;
@@ -149,30 +179,65 @@
   }
   .btn:active { transform: scale(0.97); opacity: 0.9; }
   .btn-primary {
-    background: linear-gradient(135deg, #06b6d4, #2563eb);
-    color: #fff;
+    background: linear-gradient(135deg, #22d3ee, #2563eb);
+    color: #021319;
     justify-content: center;
+    letter-spacing: 0.4px;
   }
-  .btn-bgmi { background: linear-gradient(135deg, #06b6d4, #0891b2); color: #021319; }
-  .btn-ffmax { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; }
-  .btn-ffi { background: linear-gradient(135deg, #f59e0b, #d97706); color: #271502; }
-  .btn-stop { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fca5a5; justify-content: center; margin-top: 6px; margin-bottom: 0; }
+  .btn-bgmi { background: rgba(6, 182, 212, 0.14); border: 1.5px solid #22d3ee; color: #f8fafc; }
+  .btn-bgmi span:last-child { color: #22d3ee; }
+  .btn-ffmax { background: rgba(16, 185, 129, 0.14); border: 1.5px solid #10b981; color: #f8fafc; }
+  .btn-ffmax span:last-child { color: #34d399; }
+  .btn-ffi { background: rgba(245, 158, 11, 0.14); border: 1.5px solid #f59e0b; color: #f8fafc; }
+  .btn-ffi span:last-child { color: #fbbf24; }
+  .btn-stop { background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444; color: #fca5a5; justify-content: center; margin-top: 4px; margin-bottom: 0; }
+  .btn-start { background: rgba(16, 185, 129, 0.16); border: 1px solid #10b981; color: #6ee7b7; justify-content: center; margin-bottom: 8px; }
+  .btn-outline { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; justify-content: center; }
+
+  .switch-link {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    color: #38bdf8;
+    margin-top: 10px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .tip-box {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(2, 6, 23, 0.5);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 11px;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
 
   /* Keymap Chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chip {
     font-size: 11px;
     padding: 5px 10px;
     border-radius: 10px;
     background: rgba(34, 211, 238, 0.12);
     border: 1px solid rgba(34, 211, 238, 0.35);
-    color: #67e8f9;
+    color: #e0f2fe;
     font-weight: 600;
   }
 
-  .hidden { display: none; }
-  .msg { font-size: 12px; color: #fca5a5; text-align: center; margin-top: 6px; }
-  .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 12px; }
+  .section-heading {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    margin-bottom: 14px;
+    color: #f8fafc;
+  }
+
+  .hidden { display: none !important; }
+  .msg { font-size: 12px; color: #fca5a5; text-align: center; margin-top: 8px; }
+  .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -181,76 +246,165 @@
 <div class="aurora2"></div>
 
 <div class="container">
-  <!-- Header -->
-  <div class="top-bar">
-    <div class="brand">
-      <h1>AMAN PC EMULATOR</h1>
-      <p>Native Keymap Engine • v2.0</p>
+  <div>
+    <!-- Top Header -->
+    <div class="top-bar">
+      <div class="brand">
+        <h1>AMAN PC EMULATOR</h1>
+        <p>Native Keymap Engine • v2.0</p>
+      </div>
+      <div class="weather-pill">
+        <span id="liveClock">--:--</span>
+        Night Breeze • Ready
+      </div>
     </div>
-    <div class="weather-pill">
-      <span id="liveClock">--:--</span>
-      Night Breeze • Ready
-    </div>
-  </div>
 
-  <!-- Login Card -->
-  <div id="loginView" class="card">
-    <div class="card-title">
-      ADMIN / USER ACCESS
-      <span class="badge">LOCKED</span>
-    </div>
-    <input type="email" id="emailInput" placeholder="Enter Email" value="amanrajtstijs@gmail.com" />
-    <input type="password" id="passInput" placeholder="Enter Password" />
-    <button class="btn btn-primary" onclick="doLogin()">UNLOCK EMULATOR</button>
-    <div id="loginMsg" class="msg"></div>
-  </div>
-
-  <!-- Main Dashboard -->
-  <div id="dashboardView" class="hidden">
-    <div class="card">
+    <!-- 1. USER LOGIN PAGE -->
+    <div id="userLoginView" class="card">
       <div class="card-title">
-        GAME LAUNCHER
-        <span class="badge">OVERLAY ON</span>
+        USER LOGIN
+        <span class="badge">GAMER ACCESS</span>
       </div>
-      <button class="btn btn-bgmi" onclick="launchGame('com.pubg.imobile')">
-        <span>BGMI / PUBG Mobile</span><span>PLAY →</span>
-      </button>
-      <button class="btn btn-ffmax" onclick="launchGame('com.dts.freefiremax')">
-        <span>Free Fire MAX</span><span>PLAY →</span>
-      </button>
-      <button class="btn btn-ffi" onclick="launchGame('com.garena.game.ffi')">
-        <span>Free Fire India</span><span>PLAY →</span>
-      </button>
-      <button class="btn btn-stop" onclick="stopOverlay()">
-        STOP FLOATING KEYMAP OVERLAY
-      </button>
+      <p class="sub-text">Sign in to access your custom game profiles & keymaps</p>
+      <input type="email" id="userEmail" placeholder="Enter Gamer Email" value="amanrajtstijs@gmail.com" />
+      <input type="password" id="userPass" placeholder="Enter Password" />
+      <button class="btn btn-primary" onclick="loginUser()">LOGIN AS GAMER →</button>
+      <div id="userMsg" class="msg"></div>
+      <span class="switch-link" onclick="showScreen('adminLoginView')">Switch to Admin Access</span>
+      <div class="tip-box">
+        <b>Tip:</b> Connect keyboard & mouse for best PC emulation experience.
+      </div>
     </div>
 
-    <div class="card">
+    <!-- 2. ADMIN LOGIN PAGE -->
+    <div id="adminLoginView" class="card hidden">
       <div class="card-title">
-        PC KEYMAP PROFILE
-        <span class="badge">ACTIVE</span>
+        ADMIN / USER ACCESS
+        <span class="badge badge-amber">LOCKED</span>
       </div>
-      <div class="chips">
-        <div class="chip">W A S D • Move</div>
-        <div class="chip">LMB • Fire</div>
-        <div class="chip">RMB • Scope</div>
-        <div class="chip">Space • Jump</div>
-        <div class="chip">C • Crouch</div>
-        <div class="chip">Z • Prone</div>
-        <div class="chip">R • Reload</div>
-      </div>
+      <p class="sub-text">Enter admin credentials to unlock native keymap engine</p>
+      <input type="email" id="adminEmail" placeholder="Admin Email" value="amanrajtstijs@gmail.com" />
+      <input type="password" id="adminPass" placeholder="Admin Password" />
+      <button class="btn btn-primary" onclick="loginAdmin()">UNLOCK EMULATOR →</button>
+      <div id="adminMsg" class="msg"></div>
+      <span class="switch-link" onclick="showScreen('userLoginView')">Switch to User Login</span>
     </div>
 
-    <button class="btn btn-stop" style="border-color: rgba(148,163,184,0.3); color:#cbd5e1; background:rgba(15,23,42,0.5);" onclick="doLogout()">
-      LOGOUT
-    </button>
+    <!-- 3. USER DASHBOARD -->
+    <div id="userDashboardView" class="hidden">
+      <div class="card">
+        <div class="profile-row">
+          <div class="profile-info">
+            <h3>AmanRaj_Gamer</h3>
+            <p>Status: Ready to Play • Ping: 24ms</p>
+          </div>
+          <span class="badge">USER MODE</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          LAUNCH GAMES
+          <span class="badge">OVERLAY READY</span>
+        </div>
+        <button class="btn btn-bgmi" onclick="launchGame('com.pubg.imobile')">
+          <span>BGMI / PUBG Mobile</span><span>PLAY →</span>
+        </button>
+        <button class="btn btn-ffmax" onclick="launchGame('com.dts.freefiremax')">
+          <span>Free Fire MAX</span><span>PLAY →</span>
+        </button>
+        <button class="btn btn-ffi" onclick="launchGame('com.garena.game.ffi')">
+          <span>Free Fire India</span><span>PLAY →</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">FLOATING CONTROLS</div>
+        <button class="btn btn-start" onclick="launchGame('com.pubg.imobile')">
+          START FLOATING KEYMAP OVERLAY
+        </button>
+        <button class="btn btn-stop" onclick="stopOverlay()">
+          STOP OVERLAY
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          CURRENT USER PC KEYMAP
+          <span class="badge badge-cyan">WASD PROFILE</span>
+        </div>
+        <div class="chips">
+          <div class="chip">W A S D • Move</div>
+          <div class="chip">LMB • Fire</div>
+          <div class="chip">RMB • Scope</div>
+          <div class="chip">Space • Jump</div>
+          <div class="chip">C • Crouch</div>
+          <div class="chip">Z • Prone</div>
+          <div class="chip">Shift • Sprint</div>
+          <div class="chip">R • Reload</div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline" onclick="logout()">LOGOUT</button>
+    </div>
+
+    <!-- 4. ADMIN DASHBOARD -->
+    <div id="adminDashboardView" class="hidden">
+      <div class="section-heading">ADMIN DASHBOARD</div>
+
+      <div class="card">
+        <div class="card-title">
+          GAME LAUNCHER
+          <span class="badge">OVERLAY ON</span>
+        </div>
+        <button class="btn btn-bgmi" onclick="launchGame('com.pubg.imobile')">
+          <span>BGMI / PUBG Mobile</span><span>PLAY →</span>
+        </button>
+        <button class="btn btn-ffmax" onclick="launchGame('com.dts.freefiremax')">
+          <span>Free Fire MAX</span><span>PLAY →</span>
+        </button>
+        <button class="btn btn-ffi" onclick="launchGame('com.garena.game.ffi')">
+          <span>Free Fire India</span><span>PLAY →</span>
+        </button>
+        <button class="btn btn-stop" onclick="stopOverlay()">
+          STOP FLOATING KEYMAP OVERLAY
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          PC KEYMAP PROFILE
+          <span class="badge badge-cyan">ACTIVE</span>
+        </div>
+        <div class="chips">
+          <div class="chip">W A S D • Move</div>
+          <div class="chip">LMB • Fire</div>
+          <div class="chip">RMB • Scope</div>
+          <div class="chip">Space • Jump</div>
+          <div class="chip">C • Crouch</div>
+          <div class="chip">Z • Prone</div>
+          <div class="chip">R • Reload</div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline" onclick="logout()">LOGOUT</button>
+    </div>
   </div>
 
   <div class="footer">Aman Raj • Native Android Cloud Build</div>
 </div>
 
 <script>
+  // Screen Switcher
+  function showScreen(id) {
+    ['userLoginView', 'adminLoginView', 'userDashboardView', 'adminDashboardView'].forEach(v => {
+      document.getElementById(v).classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+    document.getElementById('userMsg').textContent = '';
+    document.getElementById('adminMsg').textContent = '';
+  }
+
   // Live Clock
   function updateClock() {
     const now = new Date();
@@ -260,23 +414,32 @@
   updateClock();
   setInterval(updateClock, 10000);
 
-  // Admin Auth
-  function doLogin() {
-    const email = document.getElementById('emailInput').value.trim();
-    const pass = document.getElementById('passInput').value;
-    const msg = document.getElementById('loginMsg');
-    if (email === 'amanrajtstijs@gmail.com' && pass === 'Aman@2026#') {
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('dashboardView').classList.remove('hidden');
-      msg.textContent = '';
+  // User Login (Any non-empty email/password OR default)
+  function loginUser() {
+    const email = document.getElementById('userEmail').value.trim();
+    const pass = document.getElementById('userPass').value;
+    if (email && pass) {
+      showScreen('userDashboardView');
     } else {
-      msg.textContent = 'Invalid email or password.';
+      document.getElementById('userMsg').textContent = 'Please enter email and password.';
     }
   }
-  function doLogout() {
-    document.getElementById('dashboardView').classList.add('hidden');
-    document.getElementById('loginView').classList.remove('hidden');
-    document.getElementById('passInput').value = '';
+
+  // Admin Login (Exact credentials)
+  function loginAdmin() {
+    const email = document.getElementById('adminEmail').value.trim();
+    const pass = document.getElementById('adminPass').value;
+    if (email === 'amanrajtstijs@gmail.com' && pass === 'Aman@2026#') {
+      showScreen('adminDashboardView');
+    } else {
+      document.getElementById('adminMsg').textContent = 'Invalid admin email or password.';
+    }
+  }
+
+  function logout() {
+    document.getElementById('userPass').value = '';
+    document.getElementById('adminPass').value = '';
+    showScreen('userLoginView');
   }
 
   // Native Android Bridge calls
