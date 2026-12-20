@@ -1,17 +1,26 @@
-package com.aman.pcemulator
+package com.aman.bfilqr // <-- Yahan apne repo ka exact package name rakhein
 
 import android.annotation.SuppressLint
-import android.content.Intent
+import android.app.DownloadManager
+import android.content.ContentValues
+import android.content.Context
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
+import android.os.Environment
+import android.print.PrintAttributes
+import android.print.PrintManager
+import android.provider.MediaStore
+import android.util.Base64
 import android.webkit.JavascriptInterface
-import android.webkit.WebChromeClient
+import android.webkit.URLUtil
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStream
 
 class MainActivity : AppCompatActivity() {
 
@@ -21,71 +30,90 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        webView = WebView(this).apply {
-            settings.javaScriptEnabled = true
-            settings.domStorageEnabled = true
-            settings.allowFileAccess = true
-            settings.useWideViewPort = true
-            settings.loadWithOverviewMode = true
-            webViewClient = WebViewClient()
-            webChromeClient = WebChromeClient()
-            addJavascriptInterface(AndroidBridge(), "AndroidBridge")
-            loadUrl("file:///android_asset/index.html")
+        webView = WebView(this)
+        setContentView(webView)
+
+        val settings = webView.settings
+        settings.javaScriptEnabled = true
+        settings.domStorageEnabled = true
+        settings.allowFileAccess = true
+        settings.allowContentAccess = true
+
+        webView.addJavascriptInterface(WebAppInterface(this), "AndroidBridge")
+        webView.webViewClient = WebViewClient()
+
+        webView.setDownloadListener { url, _, contentDisposition, mimeType, _ ->
+            try {
+                val request = DownloadManager.Request(Uri.parse(url))
+                val fileName = URLUtil.guessFileName(url, contentDisposition, mimeType)
+                request.setMimeType(mimeType)
+                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                dm.enqueue(request)
+                Toast.makeText(this, "Downloading: $fileName", Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                Toast.makeText(this, "Download error: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
         }
 
-        setContentView(webView)
+        webView.loadUrl("file:///android_asset/index.html")
     }
 
-    inner class AndroidBridge {
+    inner class WebAppInterface(private val context: Context) {
 
         @JavascriptInterface
-        fun launchGame(packageName: String) {
-            runOnUiThread {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this@MainActivity)) {
-                    Toast.makeText(
-                        this@MainActivity,
-                        "Allow 'Display over other apps' permission first",
-                        Toast.LENGTH_LONG
-                    ).show()
-                    val intent = Intent(
-                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                        Uri.parse("package:${this@MainActivity.packageName}")
-                    )
-                    startActivity(intent)
-                    return@runOnUiThread
+        fun saveQRImage(base64Data: String, fileName: String) {
+            try {
+                val pureBase64 = base64Data.substringAfter("base64,")
+                val imageBytes = Base64.decode(pureBase64, Base64.DEFAULT)
+
+                val out: OutputStream?
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val values = ContentValues().apply {
+                        put(MediaStore.Downloads.DISPLAY_NAME, fileName)
+                        put(MediaStore.Downloads.MIME_TYPE, "image/png")
+                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                    }
+                    val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                    out = uri?.let { context.contentResolver.openOutputStream(it) }
+                } else {
+                    val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                    if (!dir.exists()) dir.mkdirs()
+                    out = FileOutputStream(File(dir, fileName))
                 }
 
-                startService(Intent(this@MainActivity, OverlayService::class.java))
+                out?.use {
+                    it.write(imageBytes)
+                    it.flush()
+                }
 
-                val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
-                if (launchIntent != null) {
-                    startActivity(launchIntent)
-                } else {
-                    Toast.makeText(
-                        this@MainActivity,
-                        "Game not installed! Opening Play Store...",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    val storeIntent = Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("https://play.google.com/store/apps/details?id=$packageName")
-                    )
-                    startActivity(storeIntent)
+                runOnUiThread {
+                    Toast.makeText(context, "Saved in Downloads: $fileName", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    Toast.makeText(context, "Save failed: ${e.message}", Toast.LENGTH_LONG).show()
                 }
             }
         }
 
         @JavascriptInterface
-        fun stopOverlay() {
+        fun printLoanCard(jobName: String) {
             runOnUiThread {
-                stopService(Intent(this@MainActivity, OverlayService::class.java))
-                Toast.makeText(this@MainActivity, "Overlay Stopped", Toast.LENGTH_SHORT).show()
+                val printManager = context.getSystemService(Context.PRINT_SERVICE) as PrintManager
+                val printAdapter = webView.createPrintDocumentAdapter(jobName)
+                printManager.print(
+                    jobName,
+                    printAdapter,
+                    PrintAttributes.Builder().build()
+                )
             }
         }
     }
 
     override fun onBackPressed() {
-        if (::webView.isInitialized && webView.canGoBack()) {
+        if (webView.canGoBack()) {
             webView.goBack()
         } else {
             super.onBackPressed()
