@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.INTERNET" />
-
-    <queries>
-        <package android:name="com.pubg.imobile" />
-        <package android:name="com.dts.freefiremax" />
-        <package android:name="com.garena.game.ffi" />
-    </queries>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
     <application
         android:allowBackup="true"
-        android:label="Aman PC Emulator"
-        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
-        android:supportsRtl="true">
+        android:label="BFIL QR Generator"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true">
 
         <activity
             android:name=".MainActivity"
@@ -26,9 +22,6 @@
             </intent-filter>
         </activity>
 
-        <service
-            android:name=".OverlayService"
-            android:exported="false" />
     </application>
 
 </manifest>
