@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Aman PC Emulator</title>
+<title>Aman PC Emulator v2.6</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
   body {
@@ -14,36 +14,20 @@
     position: relative;
   }
 
-  /* Animated Weather Canvas Background */
+  /* Animated Weather Canvas */
   #weatherCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
   }
   .aurora {
-    position: fixed;
-    top: -120px;
-    left: -80px;
-    width: 320px;
-    height: 320px;
+    position: fixed; top: -120px; left: -80px; width: 320px; height: 320px;
     background: radial-gradient(circle, rgba(34,211,238,0.28), transparent 70%);
-    filter: blur(40px);
-    animation: drift 10s ease-in-out infinite alternate;
-    z-index: 0;
+    filter: blur(40px); animation: drift 10s ease-in-out infinite alternate; z-index: 0;
   }
   .aurora2 {
-    position: fixed;
-    bottom: -100px;
-    right: -60px;
-    width: 300px;
-    height: 300px;
+    position: fixed; bottom: -100px; right: -60px; width: 300px; height: 300px;
     background: radial-gradient(circle, rgba(16,185,129,0.22), transparent 70%);
-    filter: blur(45px);
-    animation: drift 13s ease-in-out infinite alternate-reverse;
-    z-index: 0;
+    filter: blur(45px); animation: drift 13s ease-in-out infinite alternate-reverse; z-index: 0;
   }
   @keyframes drift {
     from { transform: translate(0, 0) scale(1); }
@@ -51,192 +35,131 @@
   }
 
   .container {
-    position: relative;
-    z-index: 2;
-    padding: 18px 16px 32px;
-    max-width: 480px;
-    margin: 0 auto;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    position: relative; z-index: 2; padding: 16px 14px 32px;
+    max-width: 500px; margin: 0 auto; min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
 
-  /* Top Weather + Status Bar */
+  /* Top Header */
   .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(14px);
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(14px);
     border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 18px;
-    padding: 12px 16px;
-    margin-bottom: 18px;
+    border-radius: 18px; padding: 12px 15px; margin-bottom: 16px;
   }
   .brand h1 {
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.4px;
     background: linear-gradient(90deg, #22d3ee, #34d399);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .brand p { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
-  .weather-pill {
-    text-align: right;
-    font-size: 10.5px;
-    color: #e2e8f0;
+  .weather-pill { text-align: right; font-size: 10.5px; color: #e2e8f0; }
+  .weather-pill span { display: block; font-size: 13px; font-weight: 700; color: #38bdf8; }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex; gap: 6px; margin-bottom: 14px;
+    background: rgba(2, 6, 23, 0.55); padding: 5px; border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
   }
-  .weather-pill span {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: #38bdf8;
+  .tab-btn {
+    flex: 1; padding: 9px 6px; border: none; border-radius: 10px;
+    background: transparent; color: #94a3b8; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; transition: 0.2s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(37,99,235,0.28));
+    color: #38bdf8; border: 1px solid rgba(56,189,248,0.4);
   }
 
   /* Glass Cards */
   .card {
-    background: rgba(15, 23, 42, 0.62);
-    backdrop-filter: blur(16px);
+    background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(16px);
     border: 1px solid rgba(56, 189, 248, 0.22);
-    border-radius: 20px;
-    padding: 18px;
-    margin-bottom: 14px;
+    border-radius: 20px; padding: 17px; margin-bottom: 14px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   }
   .card-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: #f1f5f9;
-    margin-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    letter-spacing: 0.4px;
+    font-size: 13px; font-weight: 800; color: #f1f5f9; margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center;
   }
-  .sub-text {
-    font-size: 11.5px;
-    color: #94a3b8;
-    margin-bottom: 14px;
-  }
+  .sub-text { font-size: 11.5px; color: #94a3b8; margin-bottom: 12px; line-height: 1.4; }
+
   .badge {
-    font-size: 9.5px;
-    padding: 3px 9px;
-    border-radius: 99px;
-    background: rgba(16, 185, 129, 0.18);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.4);
-    font-weight: 700;
+    font-size: 9.5px; padding: 3px 9px; border-radius: 99px; font-weight: 700;
+    background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
   }
-  .badge-amber {
-    background: rgba(245, 158, 11, 0.18);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.4);
-  }
-  .badge-cyan {
-    background: rgba(34, 211, 238, 0.16);
-    color: #22d3ee;
-    border: 1px solid rgba(34, 211, 238, 0.4);
-  }
+  .badge-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+  .badge-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+  .badge-cyan { background: rgba(34, 211, 238, 0.16); color: #22d3ee; border-color: rgba(34, 211, 238, 0.4); }
 
-  /* Profile Header (User Dashboard) */
-  .profile-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  /* Inputs & Selects */
+  label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
+  input, select {
+    width: 100%; padding: 11px 13px; border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    background: rgba(2, 6, 23, 0.72); color: #f8fafc;
+    font-size: 13px; margin-bottom: 10px; outline: none;
   }
-  .profile-info h3 { font-size: 14px; color: #38bdf8; }
-  .profile-info p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  input:focus, select:focus { border-color: #22d3ee; }
 
-  /* Inputs & Buttons */
-  input {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    background: rgba(2, 6, 23, 0.72);
-    color: #f8fafc;
-    font-size: 13px;
-    margin-bottom: 10px;
-    outline: none;
-  }
-  input:focus { border-color: #22d3ee; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+  /* Buttons */
   .btn {
-    width: 100%;
-    padding: 13px 16px;
-    border: none;
-    border-radius: 14px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
+    width: 100%; padding: 12px 15px; border: none; border-radius: 13px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
     transition: transform 0.15s ease, opacity 0.15s ease;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px;
   }
   .btn:active { transform: scale(0.97); opacity: 0.9; }
-  .btn-primary {
-    background: linear-gradient(135deg, #22d3ee, #2563eb);
-    color: #021319;
-    justify-content: center;
-    letter-spacing: 0.4px;
-  }
+  .btn-primary { background: linear-gradient(135deg, #22d3ee, #2563eb); color: #021319; justify-content: center; }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; justify-content: center; }
   .btn-bgmi { background: rgba(6, 182, 212, 0.14); border: 1.5px solid #22d3ee; color: #f8fafc; }
   .btn-bgmi span:last-child { color: #22d3ee; }
   .btn-ffmax { background: rgba(16, 185, 129, 0.14); border: 1.5px solid #10b981; color: #f8fafc; }
   .btn-ffmax span:last-child { color: #34d399; }
   .btn-ffi { background: rgba(245, 158, 11, 0.14); border: 1.5px solid #f59e0b; color: #f8fafc; }
   .btn-ffi span:last-child { color: #fbbf24; }
-  .btn-stop { background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444; color: #fca5a5; justify-content: center; margin-top: 4px; margin-bottom: 0; }
-  .btn-start { background: rgba(16, 185, 129, 0.16); border: 1px solid #10b981; color: #6ee7b7; justify-content: center; margin-bottom: 8px; }
+  .btn-stop { background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444; color: #fca5a5; justify-content: center; margin-bottom: 0; }
   .btn-outline { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; justify-content: center; }
+  .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; width: auto; margin: 0; justify-content: center; }
 
-  .switch-link {
-    display: block;
-    text-align: center;
-    font-size: 12px;
-    color: #38bdf8;
-    margin-top: 10px;
-    cursor: pointer;
-    text-decoration: underline;
+  /* Payment Box */
+  .pay-box {
+    background: rgba(2, 6, 23, 0.65); border: 1px dashed rgba(34, 211, 238, 0.5);
+    border-radius: 14px; padding: 12px; margin-bottom: 12px; text-align: center;
   }
-  .tip-box {
-    margin-top: 14px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: rgba(2, 6, 23, 0.5);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    font-size: 11px;
-    color: #cbd5e1;
-    line-height: 1.4;
+  .pay-box .upi { font-size: 13px; font-weight: 800; color: #38bdf8; margin: 4px 0; }
+  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .plan-card {
+    padding: 11px 8px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.28);
+    background: rgba(2,6,23,0.55); text-align: center; cursor: pointer;
   }
+  .plan-card.selected { border-color: #22d3ee; background: rgba(34,211,238,0.16); }
+  .plan-card b { display: block; font-size: 15px; color: #f8fafc; }
+  .plan-card small { font-size: 10.5px; color: #94a3b8; display: block; margin-top: 2px; }
 
-  /* Keymap Chips */
+  /* Lists */
+  .list-item {
+    background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px; padding: 11px; margin-bottom: 10px;
+  }
+  .list-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .list-item p { font-size: 11px; color: #94a3b8; margin-bottom: 3px; }
+  .item-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chip {
-    font-size: 11px;
-    padding: 5px 10px;
-    border-radius: 10px;
-    background: rgba(34, 211, 238, 0.12);
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    color: #e0f2fe;
-    font-weight: 600;
+    font-size: 11px; padding: 5px 10px; border-radius: 10px;
+    background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35);
+    color: #e0f2fe; font-weight: 600;
   }
 
-  .section-heading {
-    text-align: center;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    margin-bottom: 14px;
-    color: #f8fafc;
-  }
-
+  .msg { font-size: 12px; text-align: center; margin-top: 8px; min-height: 16px; }
+  .msg.err { color: #fca5a5; }
+  .msg.ok { color: #6ee7b7; }
   .hidden { display: none !important; }
-  .msg { font-size: 12px; color: #fca5a5; text-align: center; margin-top: 8px; }
   .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 14px; }
 </style>
 </head>
@@ -247,11 +170,11 @@
 
 <div class="container">
   <div>
-    <!-- Top Header -->
+    <!-- Header -->
     <div class="top-bar">
       <div class="brand">
         <h1>AMAN PC EMULATOR</h1>
-        <p>Native Keymap Engine • v2.0</p>
+        <p>Native Keymap Engine • v2.6</p>
       </div>
       <div class="weather-pill">
         <span id="liveClock">--:--</span>
@@ -259,54 +182,97 @@
       </div>
     </div>
 
-    <!-- 1. USER LOGIN PAGE -->
+    <!-- Auth Tabs -->
+    <div id="authTabs" class="nav-tabs">
+      <button class="tab-btn active" id="tabUserLogin" onclick="switchAuthTab('userLoginView','tabUserLogin')">User Login</button>
+      <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('registerView','tabRegister')">Create Account</button>
+      <button class="tab-btn" id="tabAdminLogin" onclick="switchAuthTab('adminLoginView','tabAdminLogin')">Admin</button>
+    </div>
+
+    <!-- 1. USER LOGIN -->
     <div id="userLoginView" class="card">
-      <div class="card-title">
-        USER LOGIN
-        <span class="badge">GAMER ACCESS</span>
-      </div>
-      <p class="sub-text">Sign in to access your custom game profiles & keymaps</p>
-      <input type="email" id="userEmail" placeholder="Enter Gamer Email" value="amanrajtstijs@gmail.com" />
-      <input type="password" id="userPass" placeholder="Enter Password" />
+      <div class="card-title">USER LOGIN <span class="badge">GAMER ACCESS</span></div>
+      <p class="sub-text">Sign in with your approved account to launch games & PC keymap overlay.</p>
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email" />
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter your password" />
       <button class="btn btn-primary" onclick="loginUser()">LOGIN AS GAMER →</button>
-      <div id="userMsg" class="msg"></div>
-      <span class="switch-link" onclick="showScreen('adminLoginView')">Switch to Admin Access</span>
-      <div class="tip-box">
-        <b>Tip:</b> Connect keyboard & mouse for best PC emulation experience.
-      </div>
+      <div id="loginMsg" class="msg"></div>
     </div>
 
-    <!-- 2. ADMIN LOGIN PAGE -->
+    <!-- 2. CREATE ACCOUNT -->
+    <div id="registerView" class="card hidden">
+      <div class="card-title">CREATE ACCOUNT <span class="badge badge-cyan">STEP 1/2</span></div>
+      <p class="sub-text">Register first, then select a plan & submit payment for Admin approval.</p>
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="e.g. Rahul Kumar" />
+      <label>Email Address</label>
+      <input type="email" id="regEmail" placeholder="e.g. rahul@gmail.com" />
+      <label>Mobile Number</label>
+      <input type="tel" id="regPhone" placeholder="10-digit WhatsApp number" maxlength="10" />
+      <label>Create Password</label>
+      <input type="password" id="regPass" placeholder="Minimum 6 characters" />
+      <button class="btn btn-green" onclick="createAccount()">CREATE & PROCEED TO PAYMENT →</button>
+      <div id="regMsg" class="msg"></div>
+    </div>
+
+    <!-- 3. DYNAMIC PAYMENT PAGE (Plans from Admin) -->
+    <div id="paymentView" class="card hidden">
+      <div class="card-title">PAYMENT VERIFICATION <span class="badge badge-amber">STEP 2/2</span></div>
+      <p class="sub-text">Select a plan added by Admin, pay via UPI, and enter the 12-digit UTR ID.</p>
+
+      <div id="dynamicPlansGrid" class="plan-grid"></div>
+
+      <div class="pay-box">
+        <div style="font-size:11px; color:#94a3b8;">Pay Selected Plan to UPI ID:</div>
+        <div class="upi" id="displayUpiId">9661062006@ybl</div>
+        <div style="font-size:10.5px; color:#64748b;" id="displayUpiName">(Aman Raj • PhonePe / GPay / Paytm)</div>
+      </div>
+
+      <label>UTR / Reference / Transaction ID</label>
+      <input type="text" id="payUtr" placeholder="Enter 12-digit UTR number" maxlength="20" />
+      <button class="btn btn-primary" onclick="submitPayment()">SUBMIT PAYMENT FOR APPROVAL →</button>
+      <div id="payMsg" class="msg"></div>
+    </div>
+
+    <!-- 4. PENDING APPROVAL -->
+    <div id="pendingView" class="card hidden">
+      <div class="card-title">APPROVAL STATUS <span class="badge badge-amber" id="pendingBadge">PENDING</span></div>
+      <p class="sub-text" id="pendingText">
+        Your payment has been submitted. Admin will verify your UTR and approve your account soon.
+      </p>
+      <div class="list-item" id="pendingDetails"></div>
+      <button class="btn btn-primary" onclick="checkApprovalStatus()">REFRESH APPROVAL STATUS</button>
+      <button class="btn btn-outline" onclick="logout()">BACK TO LOGIN</button>
+    </div>
+
+    <!-- 5. ADMIN LOGIN -->
     <div id="adminLoginView" class="card hidden">
-      <div class="card-title">
-        ADMIN / USER ACCESS
-        <span class="badge badge-amber">LOCKED</span>
-      </div>
-      <p class="sub-text">Enter admin credentials to unlock native keymap engine</p>
-      <input type="email" id="adminEmail" placeholder="Admin Email" value="amanrajtstijs@gmail.com" />
-      <input type="password" id="adminPass" placeholder="Admin Password" />
-      <button class="btn btn-primary" onclick="loginAdmin()">UNLOCK EMULATOR →</button>
+      <div class="card-title">ADMIN ACCESS <span class="badge badge-amber">LOCKED</span></div>
+      <p class="sub-text">Only authorized Admin can manage plans, UPI ID & approve users.</p>
+      <label>Admin Email</label>
+      <input type="email" id="adminEmail" value="amanrajtstijs@gmail.com" />
+      <label>Admin Password</label>
+      <input type="password" id="adminPass" placeholder="Enter Admin Password" />
+      <button class="btn btn-primary" onclick="loginAdmin()">UNLOCK ADMIN PANEL →</button>
       <div id="adminMsg" class="msg"></div>
-      <span class="switch-link" onclick="showScreen('userLoginView')">Switch to User Login</span>
     </div>
 
-    <!-- 3. USER DASHBOARD -->
+    <!-- 6. USER DASHBOARD -->
     <div id="userDashboardView" class="hidden">
       <div class="card">
-        <div class="profile-row">
-          <div class="profile-info">
-            <h3>AmanRaj_Gamer</h3>
-            <p>Status: Ready to Play • Ping: 24ms</p>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h3 id="dashUserName" style="font-size:15px; color:#38bdf8;">Gamer</h3>
+            <p id="dashUserPlan" style="font-size:11px; color:#94a3b8;">Plan: Active</p>
           </div>
-          <span class="badge">USER MODE</span>
+          <span class="badge">APPROVED</span>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          LAUNCH GAMES
-          <span class="badge">OVERLAY READY</span>
-        </div>
+        <div class="card-title">GAME LAUNCHER <span class="badge">OVERLAY READY</span></div>
         <button class="btn btn-bgmi" onclick="launchGame('com.pubg.imobile')">
           <span>BGMI / PUBG Mobile</span><span>PLAY →</span>
         </button>
@@ -316,23 +282,11 @@
         <button class="btn btn-ffi" onclick="launchGame('com.garena.game.ffi')">
           <span>Free Fire India</span><span>PLAY →</span>
         </button>
+        <button class="btn btn-stop" onclick="stopOverlay()">STOP FLOATING KEYMAP OVERLAY</button>
       </div>
 
       <div class="card">
-        <div class="card-title">FLOATING CONTROLS</div>
-        <button class="btn btn-start" onclick="launchGame('com.pubg.imobile')">
-          START FLOATING KEYMAP OVERLAY
-        </button>
-        <button class="btn btn-stop" onclick="stopOverlay()">
-          STOP OVERLAY
-        </button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          CURRENT USER PC KEYMAP
-          <span class="badge badge-cyan">WASD PROFILE</span>
-        </div>
+        <div class="card-title">PC KEYMAP PROFILE <span class="badge badge-cyan">WASD</span></div>
         <div class="chips">
           <div class="chip">W A S D • Move</div>
           <div class="chip">LMB • Fire</div>
@@ -348,15 +302,49 @@
       <button class="btn btn-outline" onclick="logout()">LOGOUT</button>
     </div>
 
-    <!-- 4. ADMIN DASHBOARD -->
+    <!-- 7. ADMIN DASHBOARD -->
     <div id="adminDashboardView" class="hidden">
-      <div class="section-heading">ADMIN DASHBOARD</div>
-
+      <!-- Admin Plan Manager -->
       <div class="card">
-        <div class="card-title">
-          GAME LAUNCHER
-          <span class="badge">OVERLAY ON</span>
+        <div class="card-title">MANAGE PAYMENT PLANS <span class="badge badge-cyan">DYNAMIC</span></div>
+        <p class="sub-text">Yahan se jo plans aap add karenge, wahi user ke Payment page par dikhenge.</p>
+
+        <div class="row-2">
+          <div>
+            <label>Price (e.g. ₹199)</label>
+            <input type="text" id="newPlanPrice" placeholder="₹199" />
+          </div>
+          <div>
+            <label>Duration / Label</label>
+            <input type="text" id="newPlanDuration" placeholder="Monthly / 30 Days" />
+          </div>
         </div>
+        <button class="btn btn-green" onclick="addPlan()">+ ADD NEW PLAN</button>
+        <div id="planMsg" class="msg"></div>
+        <div id="adminPlansList" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- Admin UPI Settings -->
+      <div class="card">
+        <div class="card-title">PAYMENT UPI SETTINGS <span class="badge">LIVE</span></div>
+        <label>UPI ID</label>
+        <input type="text" id="adminUpiId" placeholder="9661062006@ybl" />
+        <label>Account Name / Note</label>
+        <input type="text" id="adminUpiName" placeholder="(Aman Raj • PhonePe / GPay / Paytm)" />
+        <button class="btn btn-primary" onclick="saveUpiSettings()">SAVE UPI SETTINGS</button>
+        <div id="upiMsg" class="msg"></div>
+      </div>
+
+      <!-- Admin User Approval List -->
+      <div class="card">
+        <div class="card-title">USER APPROVALS <span class="badge badge-amber">ADMIN</span></div>
+        <p class="sub-text" id="adminStats">Total: 0 • Pending: 0 • Approved: 0</p>
+        <div id="adminUsersList"></div>
+      </div>
+
+      <!-- Admin Game Launcher -->
+      <div class="card">
+        <div class="card-title">ADMIN GAME LAUNCHER <span class="badge">OVERLAY ON</span></div>
         <button class="btn btn-bgmi" onclick="launchGame('com.pubg.imobile')">
           <span>BGMI / PUBG Mobile</span><span>PLAY →</span>
         </button>
@@ -366,28 +354,10 @@
         <button class="btn btn-ffi" onclick="launchGame('com.garena.game.ffi')">
           <span>Free Fire India</span><span>PLAY →</span>
         </button>
-        <button class="btn btn-stop" onclick="stopOverlay()">
-          STOP FLOATING KEYMAP OVERLAY
-        </button>
+        <button class="btn btn-stop" onclick="stopOverlay()">STOP FLOATING KEYMAP OVERLAY</button>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          PC KEYMAP PROFILE
-          <span class="badge badge-cyan">ACTIVE</span>
-        </div>
-        <div class="chips">
-          <div class="chip">W A S D • Move</div>
-          <div class="chip">LMB • Fire</div>
-          <div class="chip">RMB • Scope</div>
-          <div class="chip">Space • Jump</div>
-          <div class="chip">C • Crouch</div>
-          <div class="chip">Z • Prone</div>
-          <div class="chip">R • Reload</div>
-        </div>
-      </div>
-
-      <button class="btn btn-outline" onclick="logout()">LOGOUT</button>
+      <button class="btn btn-outline" onclick="logout()">LOGOUT ADMIN</button>
     </div>
   </div>
 
@@ -395,54 +365,339 @@
 </div>
 
 <script>
-  // Screen Switcher
-  function showScreen(id) {
-    ['userLoginView', 'adminLoginView', 'userDashboardView', 'adminDashboardView'].forEach(v => {
-      document.getElementById(v).classList.add('hidden');
-    });
+  const ADMIN_EMAIL = 'amanrajtstijs@gmail.com';
+  const ADMIN_PASS = 'Aman@2026#';
+  const USERS_KEY = 'aman_emulator_users_v2';
+  const PLANS_KEY = 'aman_emulator_plans_v1';
+  const UPI_KEY   = 'aman_emulator_upi_v1';
+
+  let currentUserEmail = null;
+  let selectedPlanLabel = '';
+
+  // Storage helpers
+  function getUsers() {
+    try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+    catch { return []; }
+  }
+  function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+
+  function getPlans() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PLANS_KEY));
+      if (Array.isArray(saved) && saved.length > 0) return saved;
+    } catch {}
+    return [
+      { price: '₹199', duration: 'Monthly Plan' },
+      { price: '₹499', duration: 'Lifetime Pro' }
+    ];
+  }
+  function savePlans(plans) { localStorage.setItem(PLANS_KEY, JSON.stringify(plans)); }
+
+  function getUpi() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(UPI_KEY));
+      if (saved && saved.id) return saved;
+    } catch {}
+    return { id: '9661062006@ybl', name: '(Aman Raj • PhonePe / GPay / Paytm)' };
+  }
+  function saveUpi(upi) { localStorage.setItem(UPI_KEY, JSON.stringify(upi)); }
+
+  // UI helpers
+  function showOnly(id) {
+    const views = [
+      'userLoginView','registerView','paymentView',
+      'pendingView','adminLoginView','userDashboardView','adminDashboardView'
+    ];
+    views.forEach(v => document.getElementById(v).classList.add('hidden'));
     document.getElementById(id).classList.remove('hidden');
-    document.getElementById('userMsg').textContent = '';
-    document.getElementById('adminMsg').textContent = '';
+
+    const showTabs = ['userLoginView','registerView','adminLoginView'].includes(id);
+    document.getElementById('authTabs').classList.toggle('hidden', !showTabs);
+
+    if (id === 'paymentView') renderPaymentView();
+  }
+
+  function switchAuthTab(viewId, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    showOnly(viewId);
+  }
+
+  function setMsg(id, text, isOk = false) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg ' + (isOk ? 'ok' : 'err');
   }
 
   // Live Clock
   function updateClock() {
-    const now = new Date();
     document.getElementById('liveClock').textContent =
-      now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
   updateClock();
   setInterval(updateClock, 10000);
 
-  // User Login (Any non-empty email/password OR default)
-  function loginUser() {
-    const email = document.getElementById('userEmail').value.trim();
-    const pass = document.getElementById('userPass').value;
-    if (email && pass) {
-      showScreen('userDashboardView');
+  // Render Dynamic Plans on Payment Page
+  function renderPaymentView() {
+    const plans = getPlans();
+    const upi = getUpi();
+    document.getElementById('displayUpiId').textContent = upi.id;
+    document.getElementById('displayUpiName').textContent = upi.name;
+
+    const grid = document.getElementById('dynamicPlansGrid');
+    if (plans.length === 0) {
+      grid.innerHTML = `<p style="grid-column:span 2; font-size:12px; color:#fca5a5; text-align:center;">No plans added by Admin yet.</p>`;
+      selectedPlanLabel = '';
+      return;
+    }
+
+    selectedPlanLabel = `${plans[0].price} / ${plans[0].duration}`;
+    grid.innerHTML = plans.map((p, i) => `
+      <div class="plan-card ${i === 0 ? 'selected' : ''}" id="dynPlan_${i}" onclick="selectDynamicPlan(${i})">
+        <b>${p.price}</b>
+        <small>${p.duration}</small>
+      </div>
+        `).join('');
+  }
+
+  function selectDynamicPlan(index) {
+    const plans = getPlans();
+    if (!plans[index]) return;
+    selectedPlanLabel = `${plans[index].price} / ${plans[index].duration}`;
+    document.querySelectorAll('#dynamicPlansGrid .plan-card').forEach(c => c.classList.remove('selected'));
+    const el = document.getElementById(`dynPlan_${index}`);
+    if (el) el.classList.add('selected');
+  }
+
+  // 1. Create Account
+  function createAccount() {
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const phone = document.getElementById('regPhone').value.trim();
+    const pass = document.getElementById('regPass').value;
+
+    if (!name || !email || !phone || !pass) return setMsg('regMsg', 'Please fill all fields.');
+    if (!email.includes('@')) return setMsg('regMsg', 'Enter a valid email address.');
+    if (phone.length < 10) return setMsg('regMsg', 'Enter a valid 10-digit mobile number.');
+    if (pass.length < 6) return setMsg('regMsg', 'Password must be at least 6 characters.');
+
+    const users = getUsers();
+    if (users.find(u => u.email === email)) {
+      return setMsg('regMsg', 'Account already exists! Please login.');
+    }
+
+    users.push({
+      name, email, phone, pass,
+      plan: '',
+      utr: '',
+      status: 'UNPAID',
+      createdAt: new Date().toLocaleString()
+    });
+    saveUsers(users);
+    currentUserEmail = email;
+    setMsg('regMsg', '');
+    showOnly('paymentView');
+  }
+
+  // 2. Submit Payment
+  function submitPayment() {
+    if (!selectedPlanLabel) return setMsg('payMsg', 'No plan available. Ask Admin to add a plan.');
+    const utr = document.getElementById('payUtr').value.trim();
+    if (utr.length < 6) return setMsg('payMsg', 'Please enter a valid UTR / Transaction ID.');
+
+    const users = getUsers();
+    const user = users.find(u => u.email === currentUserEmail);
+    if (!user) return showOnly('userLoginView');
+
+    user.plan = selectedPlanLabel;
+    user.utr = utr;
+    user.status = 'PENDING';
+    saveUsers(users);
+
+    renderPendingView(user);
+    showOnly('pendingView');
+  }
+
+  // 3. Pending / Approval View
+  function renderPendingView(user) {
+    const badge = document.getElementById('pendingBadge');
+    const text = document.getElementById('pendingText');
+    if (user.status === 'REJECTED') {
+      badge.textContent = 'REJECTED';
+      badge.className = 'badge badge-red';
+      text.textContent = 'Your payment/request was rejected by Admin. Contact support.';
     } else {
-      document.getElementById('userMsg').textContent = 'Please enter email and password.';
+      badge.textContent = 'PENDING APPROVAL';
+      badge.className = 'badge badge-amber';
+      text.textContent = 'Your payment is submitted. Wait for Admin approval to unlock the emulator.';
+    }
+    document.getElementById('pendingDetails').innerHTML = `
+      <p><b style="color:#f8fafc">${user.name}</b> (${user.email})</p>
+      <p>Plan: <b style="color:#38bdf8">${user.plan}</b></p>
+      <p>UTR ID: <b style="color:#fbbf24">${user.utr || 'Not submitted'}</b></p>
+    `;
+  }
+
+  function checkApprovalStatus() {
+    const user = getUsers().find(u => u.email === currentUserEmail);
+    if (!user) return showOnly('userLoginView');
+    if (user.status === 'APPROVED') {
+      openUserDashboard(user);
+    } else {
+      renderPendingView(user);
     }
   }
 
-  // Admin Login (Exact credentials)
+  // 4. User Login
+  function loginUser() {
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('loginPass').value;
+
+    const user = getUsers().find(u => u.email === email && u.pass === pass);
+    if (!user) return setMsg('loginMsg', 'Invalid email or password.');
+
+    currentUserEmail = user.email;
+    if (user.status === 'UNPAID') {
+      showOnly('paymentView');
+    } else if (user.status === 'PENDING' || user.status === 'REJECTED') {
+      renderPendingView(user);
+      showOnly('pendingView');
+    } else if (user.status === 'APPROVED') {
+      openUserDashboard(user);
+    }
+  }
+
+  function openUserDashboard(user) {
+    document.getElementById('dashUserName').textContent = user.name;
+    document.getElementById('dashUserPlan').textContent = 'Plan: ' + user.plan + ' • Verified';
+    showOnly('userDashboardView');
+  }
+
+  // 5. Admin Login & Panel
   function loginAdmin() {
     const email = document.getElementById('adminEmail').value.trim();
     const pass = document.getElementById('adminPass').value;
-    if (email === 'amanrajtstijs@gmail.com' && pass === 'Aman@2026#') {
-      showScreen('adminDashboardView');
+    if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+      const upi = getUpi();
+      document.getElementById('adminUpiId').value = upi.id;
+      document.getElementById('adminUpiName').value = upi.name;
+      renderAdminPlans();
+      renderAdminUsers();
+      showOnly('adminDashboardView');
     } else {
-      document.getElementById('adminMsg').textContent = 'Invalid admin email or password.';
+      setMsg('adminMsg', 'Invalid Admin credentials.');
     }
   }
 
-  function logout() {
-    document.getElementById('userPass').value = '';
-    document.getElementById('adminPass').value = '';
-    showScreen('userLoginView');
+  // Admin: Manage Plans
+  function renderAdminPlans() {
+    const plans = getPlans();
+    const el = document.getElementById('adminPlansList');
+    if (plans.length === 0) {
+      el.innerHTML = `<p style="font-size:11.5px; color:#94a3b8; text-align:center;">No plans added yet.</p>`;
+      return;
+    }
+    el.innerHTML = plans.map((p, idx) => `
+      <div class="list-item" style="display:flex; justify-content:space-between; align-items:center; padding:9px 11px;">
+        <div>
+          <b style="font-size:13px; color:#38bdf8;">${p.price}</b>
+          <span style="font-size:11.5px; color:#cbd5e1;"> — ${p.duration}</span>
+        </div>
+        <button class="btn btn-stop btn-sm" onclick="deletePlan(${idx})">Delete</button>
+      </div>
+    `).join('');
   }
 
-  // Native Android Bridge calls
+  function addPlan() {
+    const price = document.getElementById('newPlanPrice').value.trim();
+    const duration = document.getElementById('newPlanDuration').value.trim();
+    if (!price || !duration) return setMsg('planMsg', 'Enter both Price and Duration.');
+
+    const plans = getPlans();
+    plans.push({ price, duration });
+    savePlans(plans);
+
+    document.getElementById('newPlanPrice').value = '';
+    document.getElementById('newPlanDuration').value = '';
+    setMsg('planMsg', 'Plan added! Payment page updated.', true);
+    renderAdminPlans();
+  }
+
+  function deletePlan(idx) {
+    const plans = getPlans();
+    plans.splice(idx, 1);
+    savePlans(plans);
+    renderAdminPlans();
+  }
+
+  // Admin: UPI Settings
+  function saveUpiSettings() {
+    const id = document.getElementById('adminUpiId').value.trim();
+    const name = document.getElementById('adminUpiName').value.trim();
+    if (!id) return setMsg('upiMsg', 'Enter a valid UPI ID.');
+    saveUpi({ id, name: name || '(Aman Raj)' });
+    setMsg('upiMsg', 'UPI settings saved!', true);
+  }
+
+  // Admin: Manage Users
+  function renderAdminUsers() {
+    const users = getUsers();
+    const pendingCount = users.filter(u => u.status === 'PENDING').length;
+    const approvedCount = users.filter(u => u.status === 'APPROVED').length;
+    document.getElementById('adminStats').textContent =
+      `Total: ${users.length} • Pending: ${pendingCount} • Approved: ${approvedCount}`;
+
+    const listEl = document.getElementById('adminUsersList');
+    if (users.length === 0) {
+      listEl.innerHTML = `<p style="font-size:12px; color:#94a3b8; text-align:center;">No registered users yet.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = users.map((u, idx) => {
+      const bClass = u.status === 'APPROVED' ? 'badge' :
+                     u.status === 'PENDING' ? 'badge badge-amber' : 'badge badge-red';
+      return `
+        <div class="list-item">
+          <div class="list-item-head">
+            <b style="font-size:13px; color:#f8fafc;">${u.name}</b>
+            <span class="${bClass}">${u.status}</span>
+          </div>
+          <p>${u.email} • ${u.phone}</p>
+          <p>Plan: ${u.plan || 'N/A'} | UTR: <b style="color:#38bdf8">${u.utr || 'N/A'}</b></p>
+          <div class="item-actions">
+            <button class="btn btn-green btn-sm" onclick="updateUserStatus(${idx}, 'APPROVED')">Approve</button>
+            <button class="btn btn-stop btn-sm" onclick="updateUserStatus(${idx}, 'REJECTED')">Reject</button>
+            <button class="btn btn-outline btn-sm" onclick="deleteUser(${idx})">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function updateUserStatus(idx, status) {
+    const users = getUsers();
+    if (users[idx]) {
+      users[idx].status = status;
+      saveUsers(users);
+      renderAdminUsers();
+    }
+  }
+
+  function deleteUser(idx) {
+    const users = getUsers();
+    users.splice(idx, 1);
+    saveUsers(users);
+    renderAdminUsers();
+  }
+
+  function logout() {
+    currentUserEmail = null;
+    document.getElementById('loginPass').value = '';
+    document.getElementById('adminPass').value = '';
+    switchAuthTab('userLoginView', 'tabUserLogin');
+  }
+
+  // Native Android Bridge
   function launchGame(pkg) {
     if (window.AndroidBridge && window.AndroidBridge.launchGame) {
       window.AndroidBridge.launchGame(pkg);
@@ -456,39 +711,28 @@
     }
   }
 
-  // Animated Weather Rain / Breeze Particles
+  // Animated Weather Rain Particles
   const canvas = document.getElementById('weatherCanvas');
   const ctx = canvas.getContext('2d');
   let w, h, drops = [];
-
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  }
+  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
   window.addEventListener('resize', resize);
   resize();
 
   for (let i = 0; i < 65; i++) {
     drops.push({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      len: Math.random() * 16 + 8,
-      speed: Math.random() * 4 + 2.5,
+      x: Math.random() * w, y: Math.random() * h,
+      len: Math.random() * 16 + 8, speed: Math.random() * 4 + 2.5,
       alpha: Math.random() * 0.35 + 0.1
     });
   }
-
   function animateWeather() {
     ctx.clearRect(0, 0, w, h);
     ctx.lineWidth = 1.1;
     for (let d of drops) {
       ctx.strokeStyle = `rgba(125, 211, 252, ${d.alpha})`;
-      ctx.beginPath();
-      ctx.moveTo(d.x, d.y);
-      ctx.lineTo(d.x - 2, d.y + d.len);
-      ctx.stroke();
-      d.y += d.speed;
-      d.x -= 0.4;
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + d.len); ctx.stroke();
+      d.y += d.speed; d.x -= 0.4;
       if (d.y > h) { d.y = -20; d.x = Math.random() * (w + 40); }
       if (d.x < -10) d.x = w + 10;
     }
