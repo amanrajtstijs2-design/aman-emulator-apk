@@ -3,742 +3,485 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Aman PC Emulator v2.6</title>
+<title>BFIL QR Generator • IndusInd Field Assistant</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body {
+    background: #f1f5f9;
+    color: #1e293b;
     min-height: 100vh;
-    background: linear-gradient(180deg, #050b18 0%, #0a1930 45%, #112d4e 100%);
-    color: #f8fafc;
-    overflow-x: hidden;
-    position: relative;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Animated Weather Canvas */
-  #weatherCanvas {
-    position: fixed; inset: 0; width: 100%; height: 100%;
-    z-index: 0; pointer-events: none;
+  /* Top App Bar */
+  .app-bar {
+    background: #141414;
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
   }
-  .aurora {
-    position: fixed; top: -120px; left: -80px; width: 320px; height: 320px;
-    background: radial-gradient(circle, rgba(34,211,238,0.28), transparent 70%);
-    filter: blur(40px); animation: drift 10s ease-in-out infinite alternate; z-index: 0;
+  .app-bar-badge {
+    background: #7c182f;
+    color: #fff;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 800;
   }
-  .aurora2 {
-    position: fixed; bottom: -100px; right: -60px; width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(16,185,129,0.22), transparent 70%);
-    filter: blur(45px); animation: drift 13s ease-in-out infinite alternate-reverse; z-index: 0;
+
+  /* Maroon Hero Header */
+  .hero-header {
+    background: linear-gradient(135deg, #7c182f 0%, #5c1022 100%);
+    color: #ffffff;
+    padding: 18px 16px 34px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
-  @keyframes drift {
-    from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(50px, 35px) scale(1.15); }
+  .hero-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
   }
+  .hero-text h1 { font-size: 18px; font-weight: 700; }
+  .hero-text p { font-size: 12px; opacity: 0.88; margin-top: 2px; }
 
   .container {
-    position: relative; z-index: 2; padding: 16px 14px 32px;
-    max-width: 500px; margin: 0 auto; min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 0 14px 28px;
+    max-width: 480px;
+    width: 100%;
+    margin: -22px auto 0;
+    flex: 1;
   }
 
-  /* Top Header */
-  .top-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(14px);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 18px; padding: 12px 15px; margin-bottom: 16px;
-  }
-  .brand h1 {
-    font-size: 16px; font-weight: 800; letter-spacing: 0.4px;
-    background: linear-gradient(90deg, #22d3ee, #34d399);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .brand p { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
-  .weather-pill { text-align: right; font-size: 10.5px; color: #e2e8f0; }
-  .weather-pill span { display: block; font-size: 13px; font-weight: 700; color: #38bdf8; }
-
-  /* Navigation Tabs */
-  .nav-tabs {
-    display: flex; gap: 6px; margin-bottom: 14px;
-    background: rgba(2, 6, 23, 0.55); padding: 5px; border-radius: 14px;
-    border: 1px solid rgba(148, 163, 184, 0.18);
+  /* Tab Switcher */
+  .tab-bar {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
   }
   .tab-btn {
-    flex: 1; padding: 9px 6px; border: none; border-radius: 10px;
-    background: transparent; color: #94a3b8; font-size: 11.5px; font-weight: 700;
-    cursor: pointer; transition: 0.2s;
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 11px 8px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
   }
   .tab-btn.active {
-    background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(37,99,235,0.28));
-    color: #38bdf8; border: 1px solid rgba(56,189,248,0.4);
+    background: #7c182f;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(124, 24, 47, 0.35);
   }
 
-  /* Glass Cards */
+  /* Main White Card */
   .card {
-    background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(16px);
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    border-radius: 20px; padding: 17px; margin-bottom: 14px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    margin-bottom: 14px;
   }
   .card-title {
-    font-size: 13px; font-weight: 800; color: #f1f5f9; margin-bottom: 6px;
-    display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  .sub-text { font-size: 11.5px; color: #94a3b8; margin-bottom: 12px; line-height: 1.4; }
-
-  .badge {
-    font-size: 9.5px; padding: 3px 9px; border-radius: 99px; font-weight: 700;
-    background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
+  .card-desc {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.45;
+    margin-bottom: 16px;
   }
-  .badge-amber { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
-  .badge-red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
-  .badge-cyan { background: rgba(34, 211, 238, 0.16); color: #22d3ee; border-color: rgba(34, 211, 238, 0.4); }
-
-  /* Inputs & Selects */
-  label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; font-weight: 600; }
-  input, select {
-    width: 100%; padding: 11px 13px; border-radius: 12px;
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    background: rgba(2, 6, 23, 0.72); color: #f8fafc;
-    font-size: 13px; margin-bottom: 10px; outline: none;
+  .upi-pill {
+    display: inline-block;
+    background: #fdf2f4;
+    color: #7c182f;
+    font-family: monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
   }
-  input:focus, select:focus { border-color: #22d3ee; }
 
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* Inputs */
+  .form-group { margin-bottom: 14px; }
+  label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  label span.req { color: #dc2626; }
+  input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 11px;
+    font-size: 15px;
+    color: #0f172a;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus { border-color: #7c182f; }
+  .hint { font-size: 11px; color: #64748b; margin-top: 5px; line-height: 1.35; }
+
+  /* Notice Box */
+  .notice-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 11px 12px;
+    margin: 14px 0 16px;
+  }
+  .notice-box h4 {
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+    color: #475569;
+    margin-bottom: 4px;
+  }
+  .notice-box p { font-size: 11.5px; color: #64748b; line-height: 1.4; }
 
   /* Buttons */
-  .btn {
-    width: 100%; padding: 12px 15px; border: none; border-radius: 13px;
-    font-size: 13px; font-weight: 700; cursor: pointer;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px;
+  .btn-primary {
+    width: 100%;
+    background: #7c182f;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
   }
-  .btn:active { transform: scale(0.97); opacity: 0.9; }
-  .btn-primary { background: linear-gradient(135deg, #22d3ee, #2563eb); color: #021319; justify-content: center; }
-  .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; justify-content: center; }
-  .btn-bgmi { background: rgba(6, 182, 212, 0.14); border: 1.5px solid #22d3ee; color: #f8fafc; }
-  .btn-bgmi span:last-child { color: #22d3ee; }
-  .btn-ffmax { background: rgba(16, 185, 129, 0.14); border: 1.5px solid #10b981; color: #f8fafc; }
-  .btn-ffmax span:last-child { color: #34d399; }
-  .btn-ffi { background: rgba(245, 158, 11, 0.14); border: 1.5px solid #f59e0b; color: #f8fafc; }
-  .btn-ffi span:last-child { color: #fbbf24; }
-  .btn-stop { background: rgba(239, 68, 68, 0.16); border: 1px solid #ef4444; color: #fca5a5; justify-content: center; margin-bottom: 0; }
-  .btn-outline { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; justify-content: center; }
-  .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; width: auto; margin: 0; justify-content: center; }
+  .btn-primary:disabled {
+    background: #c49aa4;
+    cursor: not-allowed;
+  }
+  .btn-primary:active:not(:disabled) { transform: scale(0.98); }
 
-  /* Payment Box */
-  .pay-box {
-    background: rgba(2, 6, 23, 0.65); border: 1px dashed rgba(34, 211, 238, 0.5);
-    border-radius: 14px; padding: 12px; margin-bottom: 12px; text-align: center;
-  }
-  .pay-box .upi { font-size: 13px; font-weight: 800; color: #38bdf8; margin: 4px 0; }
-  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-  .plan-card {
-    padding: 11px 8px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.28);
-    background: rgba(2,6,23,0.55); text-align: center; cursor: pointer;
-  }
-  .plan-card.selected { border-color: #22d3ee; background: rgba(34,211,238,0.16); }
-  .plan-card b { display: block; font-size: 15px; color: #f8fafc; }
-  .plan-card small { font-size: 10.5px; color: #94a3b8; display: block; margin-top: 2px; }
-
-  /* Lists */
-  .list-item {
-    background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 14px; padding: 11px; margin-bottom: 10px;
-  }
-  .list-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-  .list-item p { font-size: 11px; color: #94a3b8; margin-bottom: 3px; }
-  .item-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .chip {
-    font-size: 11px; padding: 5px 10px; border-radius: 10px;
-    background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35);
-    color: #e0f2fe; font-weight: 600;
+  .btn-reset {
+    display: block;
+    margin: 12px auto 0;
+    background: transparent;
+    border: none;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
   }
 
-  .msg { font-size: 12px; text-align: center; margin-top: 8px; min-height: 16px; }
-  .msg.err { color: #fca5a5; }
-  .msg.ok { color: #6ee7b7; }
+  /* QR Output Box */
+  .qr-result {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1.5px dashed #7c182f;
+    border-radius: 14px;
+    text-align: center;
+    background: #fdf2f4;
+  }
+  .qr-result img {
+    width: 210px;
+    height: 210px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin: 10px auto;
+    display: block;
+  }
+  .qr-upi {
+    font-family: monospace;
+    font-size: 12px;
+    color: #7c182f;
+    font-weight: 700;
+    word-break: break-all;
+    margin-top: 4px;
+  }
+
+  /* EMI Result Grid */
+  .emi-results {
+    margin-top: 16px;
+    background: #fdf2f4;
+    border: 1px solid #f2cbd4;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .emi-main {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e8bcc7;
+    margin-bottom: 12px;
+  }
+  .emi-main small { font-size: 11.5px; color: #64748b; }
+  .emi-main h2 { font-size: 28px; color: #7c182f; font-weight: 800; margin-top: 2px; }
+  .emi-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #334155;
+  }
+  .emi-row:last-child { margin-bottom: 0; font-weight: 700; color: #0f172a; }
+
+  /* Safety Banner */
+  .safety-banner {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 12px 16px 20px;
+    font-size: 11px;
+    color: #64748b;
+  }
+  footer b {
+    display: block;
+    color: #7c182f;
+    font-size: 11.5px;
+    letter-spacing: 0.6px;
+    margin-bottom: 3px;
+  }
   .hidden { display: none !important; }
-  .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 14px; }
+  .err-msg { color: #dc2626; font-size: 12px; margin-top: 6px; text-align: center; }
 </style>
 </head>
 <body>
-<canvas id="weatherCanvas"></canvas>
-<div class="aurora"></div>
-<div class="aurora2"></div>
 
-<div class="container">
-  <div>
-    <!-- Header -->
-    <div class="top-bar">
-      <div class="brand">
-        <h1>AMAN PC EMULATOR</h1>
-        <p>Native Keymap Engine • v2.6</p>
-      </div>
-      <div class="weather-pill">
-        <span id="liveClock">--:--</span>
-        Night Breeze • Ready
-      </div>
-    </div>
+  <!-- Top Bar -->
+  <div class="app-bar">
+    <span>BFIL QR GENERATOR</span>
+    <span class="app-bar-badge">BFIL</span>
+  </div>
 
-    <!-- Auth Tabs -->
-    <div id="authTabs" class="nav-tabs">
-      <button class="tab-btn active" id="tabUserLogin" onclick="switchAuthTab('userLoginView','tabUserLogin')">User Login</button>
-      <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('registerView','tabRegister')">Create Account</button>
-      <button class="tab-btn" id="tabAdminLogin" onclick="switchAuthTab('adminLoginView','tabAdminLogin')">Admin</button>
-    </div>
-
-    <!-- 1. USER LOGIN -->
-    <div id="userLoginView" class="card">
-      <div class="card-title">USER LOGIN <span class="badge">GAMER ACCESS</span></div>
-      <p class="sub-text">Sign in with your approved account to launch games & PC keymap overlay.</p>
-      <label>Email</label>
-      <input type="email" id="loginEmail" placeholder="Enter your email" />
-      <label>Password</label>
-      <input type="password" id="loginPass" placeholder="Enter your password" />
-      <button class="btn btn-primary" onclick="loginUser()">LOGIN AS GAMER →</button>
-      <div id="loginMsg" class="msg"></div>
-    </div>
-
-    <!-- 2. CREATE ACCOUNT -->
-    <div id="registerView" class="card hidden">
-      <div class="card-title">CREATE ACCOUNT <span class="badge badge-cyan">STEP 1/2</span></div>
-      <p class="sub-text">Register first, then select a plan & submit payment for Admin approval.</p>
-      <label>Full Name</label>
-      <input type="text" id="regName" placeholder="e.g. Rahul Kumar" />
-      <label>Email Address</label>
-      <input type="email" id="regEmail" placeholder="e.g. rahul@gmail.com" />
-      <label>Mobile Number</label>
-      <input type="tel" id="regPhone" placeholder="10-digit WhatsApp number" maxlength="10" />
-      <label>Create Password</label>
-      <input type="password" id="regPass" placeholder="Minimum 6 characters" />
-      <button class="btn btn-green" onclick="createAccount()">CREATE & PROCEED TO PAYMENT →</button>
-      <div id="regMsg" class="msg"></div>
-    </div>
-
-    <!-- 3. DYNAMIC PAYMENT PAGE (Plans from Admin) -->
-    <div id="paymentView" class="card hidden">
-      <div class="card-title">PAYMENT VERIFICATION <span class="badge badge-amber">STEP 2/2</span></div>
-      <p class="sub-text">Select a plan added by Admin, pay via UPI, and enter the 12-digit UTR ID.</p>
-
-      <div id="dynamicPlansGrid" class="plan-grid"></div>
-
-      <div class="pay-box">
-        <div style="font-size:11px; color:#94a3b8;">Pay Selected Plan to UPI ID:</div>
-        <div class="upi" id="displayUpiId">9661062006@ybl</div>
-        <div style="font-size:10.5px; color:#64748b;" id="displayUpiName">(Aman Raj • PhonePe / GPay / Paytm)</div>
-      </div>
-
-      <label>UTR / Reference / Transaction ID</label>
-      <input type="text" id="payUtr" placeholder="Enter 12-digit UTR number" maxlength="20" />
-      <button class="btn btn-primary" onclick="submitPayment()">SUBMIT PAYMENT FOR APPROVAL →</button>
-      <div id="payMsg" class="msg"></div>
-    </div>
-
-    <!-- 4. PENDING APPROVAL -->
-    <div id="pendingView" class="card hidden">
-      <div class="card-title">APPROVAL STATUS <span class="badge badge-amber" id="pendingBadge">PENDING</span></div>
-      <p class="sub-text" id="pendingText">
-        Your payment has been submitted. Admin will verify your UTR and approve your account soon.
-      </p>
-      <div class="list-item" id="pendingDetails"></div>
-      <button class="btn btn-primary" onclick="checkApprovalStatus()">REFRESH APPROVAL STATUS</button>
-      <button class="btn btn-outline" onclick="logout()">BACK TO LOGIN</button>
-    </div>
-
-    <!-- 5. ADMIN LOGIN -->
-    <div id="adminLoginView" class="card hidden">
-      <div class="card-title">ADMIN ACCESS <span class="badge badge-amber">LOCKED</span></div>
-      <p class="sub-text">Only authorized Admin can manage plans, UPI ID & approve users.</p>
-      <label>Admin Email</label>
-      <input type="email" id="adminEmail" value="amanrajtstijs@gmail.com" />
-      <label>Admin Password</label>
-      <input type="password" id="adminPass" placeholder="Enter Admin Password" />
-      <button class="btn btn-primary" onclick="loginAdmin()">UNLOCK ADMIN PANEL →</button>
-      <div id="adminMsg" class="msg"></div>
-    </div>
-
-    <!-- 6. USER DASHBOARD -->
-    <div id="userDashboardView" class="hidden">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <h3 id="dashUserName" style="font-size:15px; color:#38bdf8;">Gamer</h3>
-            <p id="dashUserPlan" style="font-size:11px; color:#94a3b8;">Plan: Active</p>
-          </div>
-          <span class="badge">APPROVED</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">GAME LAUNCHER <span class="badge">OVERLAY READY</span></div>
-        <button class="btn btn-bgmi" onclick="launchGame('com.pubg.imobile')">
-          <span>BGMI / PUBG Mobile</span><span>PLAY →</span>
-        </button>
-        <button class="btn btn-ffmax" onclick="launchGame('com.dts.freefiremax')">
-          <span>Free Fire MAX</span><span>PLAY →</span>
-        </button>
-        <button class="btn btn-ffi" onclick="launchGame('com.garena.game.ffi')">
-          <span>Free Fire India</span><span>PLAY →</span>
-        </button>
-        <button class="btn btn-stop" onclick="stopOverlay()">STOP FLOATING KEYMAP OVERLAY</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">PC KEYMAP PROFILE <span class="badge badge-cyan">WASD</span></div>
-        <div class="chips">
-          <div class="chip">W A S D • Move</div>
-          <div class="chip">LMB • Fire</div>
-          <div class="chip">RMB • Scope</div>
-          <div class="chip">Space • Jump</div>
-          <div class="chip">C • Crouch</div>
-          <div class="chip">Z • Prone</div>
-          <div class="chip">Shift • Sprint</div>
-          <div class="chip">R • Reload</div>
-        </div>
-      </div>
-
-      <button class="btn btn-outline" onclick="logout()">LOGOUT</button>
-    </div>
-
-    <!-- 7. ADMIN DASHBOARD -->
-    <div id="adminDashboardView" class="hidden">
-      <!-- Admin Plan Manager -->
-      <div class="card">
-        <div class="card-title">MANAGE PAYMENT PLANS <span class="badge badge-cyan">DYNAMIC</span></div>
-        <p class="sub-text">Yahan se jo plans aap add karenge, wahi user ke Payment page par dikhenge.</p>
-
-        <div class="row-2">
-          <div>
-            <label>Price (e.g. ₹199)</label>
-            <input type="text" id="newPlanPrice" placeholder="₹199" />
-          </div>
-          <div>
-            <label>Duration / Label</label>
-            <input type="text" id="newPlanDuration" placeholder="Monthly / 30 Days" />
-          </div>
-        </div>
-        <button class="btn btn-green" onclick="addPlan()">+ ADD NEW PLAN</button>
-        <div id="planMsg" class="msg"></div>
-        <div id="adminPlansList" style="margin-top:10px;"></div>
-      </div>
-
-      <!-- Admin UPI Settings -->
-      <div class="card">
-        <div class="card-title">PAYMENT UPI SETTINGS <span class="badge">LIVE</span></div>
-        <label>UPI ID</label>
-        <input type="text" id="adminUpiId" placeholder="9661062006@ybl" />
-        <label>Account Name / Note</label>
-        <input type="text" id="adminUpiName" placeholder="(Aman Raj • PhonePe / GPay / Paytm)" />
-        <button class="btn btn-primary" onclick="saveUpiSettings()">SAVE UPI SETTINGS</button>
-        <div id="upiMsg" class="msg"></div>
-      </div>
-
-      <!-- Admin User Approval List -->
-      <div class="card">
-        <div class="card-title">USER APPROVALS <span class="badge badge-amber">ADMIN</span></div>
-        <p class="sub-text" id="adminStats">Total: 0 • Pending: 0 • Approved: 0</p>
-        <div id="adminUsersList"></div>
-      </div>
-
-      <!-- Admin Game Launcher -->
-      <div class="card">
-        <div class="card-title">ADMIN GAME LAUNCHER <span class="badge">OVERLAY ON</span></div>
-        <button class="btn btn-bgmi" onclick="launchGame('com.pubg.imobile')">
-          <span>BGMI / PUBG Mobile</span><span>PLAY →</span>
-        </button>
-        <button class="btn btn-ffmax" onclick="launchGame('com.dts.freefiremax')">
-          <span>Free Fire MAX</span><span>PLAY →</span>
-        </button>
-        <button class="btn btn-ffi" onclick="launchGame('com.garena.game.ffi')">
-          <span>Free Fire India</span><span>PLAY →</span>
-        </button>
-        <button class="btn btn-stop" onclick="stopOverlay()">STOP FLOATING KEYMAP OVERLAY</button>
-      </div>
-
-      <button class="btn btn-outline" onclick="logout()">LOGOUT ADMIN</button>
+  <!-- Hero Header -->
+  <div class="hero-header">
+    <div class="hero-icon">🏛️</div>
+    <div class="hero-text">
+      <h1>IndusInd Field Assistant</h1>
+      <p>Loan Repayment QR &amp; EMI Utility</p>
     </div>
   </div>
 
-  <div class="footer">Aman Raj • Native Android Cloud Build</div>
-</div>
+  <div class="container">
+    <!-- Tab Switcher -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tabQrBtn" onclick="switchTab('qr')">📱 Loan QR</button>
+      <button class="tab-btn" id="tabEmiBtn" onclick="switchTab('emi')">🧮 EMI Calculator</button>
+    </div>
+
+    <!-- TAB 1: LOAN QR GENERATOR -->
+    <div id="qrTab" class="card">
+      <div class="card-title">🏁 Generate a repayment QR</div>
+      <p class="card-desc">
+        Enter the loan account number — the UPI ID is built for you as
+        <span class="upi-pill">Indusloan...@induspay</span>.
+      </p>
+
+      <div class="form-group">
+        <label for="loanAcc">Loan Account Number <span class="req">*</span></label>
+        <input
+          type="tel"
+          id="loanAcc"
+          placeholder="16-Digit Account Number"
+          maxlength="16"
+          oninput="validateLoanInput()"
+        />
+        <div class="hint" id="accHint">Numbers only — exactly 16 digits, as printed on the loan statement.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="loanAmt">Amount in ₹ (optional)</label>
+        <input type="number" id="loanAmt" placeholder="₹ e.g. 5000" min="1" step="0.01" />
+        <div class="hint">Leave blank to let the payer enter the amount in their UPI app.</div>
+      </div>
+
+      <div class="notice-box">
+        <h4>ACCOUNT INPUT NOTICE</h4>
+        <p>Enter a valid 16-digit loan account number. Confirm the constructed UPI ID and payee name before sending any payment.</p>
+      </div>
+
+      <button class="btn-primary" id="genQrBtn" onclick="generateQR()" disabled>Generate QR Code</button>
+      <button class="btn-reset" onclick="resetQR()">↻ Reset</button>
+
+      <div id="qrResult" class="qr-result hidden">
+        <div style="font-size:12px; font-weight:700; color:#0f172a;">Scan with any UPI App</div>
+        <img id="qrImage" alt="UPI Repayment QR Code" />
+        <div class="qr-upi" id="qrUpiText"></div>
+        <div style="font-size:11.5px; color:#475569; margin-top:4px;" id="qrAmtText"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: EMI CALCULATOR -->
+    <div id="emiTab" class="card hidden">
+      <div class="card-title">🧮 Loan &amp; EMI Calculator</div>
+      <p class="card-desc">Calculate customer monthly installment, total interest, and gross repayment quickly.</p>
+
+      <div class="form-group">
+        <label for="principal">Loan Amount (Principal) <span class="req">*</span></label>
+        <input type="number" id="principal" placeholder="₹ e.g. 50000" min="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="rate">Annual Interest Rate (%) <span class="req">*</span></label>
+        <input type="number" id="rate" placeholder="e.g. 18.5" min="0" step="0.1" />
+      </div>
+
+      <div class="form-group">
+        <label for="tenure">Tenure (In Months) <span class="req">*</span></label>
+        <input type="number" id="tenure" placeholder="e.g. 12 or 24" min="1" />
+      </div>
+
+      <button class="btn-primary" onclick="calculateEMI()">Calculate Installment</button>
+      <div id="emiErr" class="err-msg"></div>
+
+      <div id="emiResult" class="emi-results hidden">
+        <div class="emi-main">
+          <small>Monthly Installment (EMI)</small>
+          <h2 id="resEmi">₹0</h2>
+        </div>
+        <div class="emi-row">
+          <span>Principal Amount</span>
+          <span id="resPrincipal">₹0</span>
+        </div>
+        <div class="emi-row">
+          <span>Total Interest</span>
+          <span id="resInterest">₹0</span>
+        </div>
+        <div class="emi-row">
+          <span>Gross Repayment</span>
+          <span id="resTotal">₹0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safety Banner -->
+    <div class="safety-banner">
+      <span>🛡️</span>
+      <span>Verify payee name and loan details in your UPI app before paying</span>
+    </div>
+  </div>
+
+  <footer>
+    <b>AMAN RAJ • EMP ID 258163</b>
+    Independent Loan QR &amp; EMI Utility • Not affiliated with any bank
+  </footer>
 
 <script>
-  const ADMIN_EMAIL = 'amanrajtstijs@gmail.com';
-  const ADMIN_PASS = 'Aman@2026#';
-  const USERS_KEY = 'aman_emulator_users_v2';
-  const PLANS_KEY = 'aman_emulator_plans_v1';
-  const UPI_KEY   = 'aman_emulator_upi_v1';
-
-  let currentUserEmail = null;
-  let selectedPlanLabel = '';
-
-  // Storage helpers
-  function getUsers() {
-    try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
-    catch { return []; }
-  }
-  function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
-
-  function getPlans() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(PLANS_KEY));
-      if (Array.isArray(saved) && saved.length > 0) return saved;
-    } catch {}
-    return [
-      { price: '₹199', duration: 'Monthly Plan' },
-      { price: '₹499', duration: 'Lifetime Pro' }
-    ];
-  }
-  function savePlans(plans) { localStorage.setItem(PLANS_KEY, JSON.stringify(plans)); }
-
-  function getUpi() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(UPI_KEY));
-      if (saved && saved.id) return saved;
-    } catch {}
-    return { id: '9661062006@ybl', name: '(Aman Raj • PhonePe / GPay / Paytm)' };
-  }
-  function saveUpi(upi) { localStorage.setItem(UPI_KEY, JSON.stringify(upi)); }
-
-  // UI helpers
-  function showOnly(id) {
-    const views = [
-      'userLoginView','registerView','paymentView',
-      'pendingView','adminLoginView','userDashboardView','adminDashboardView'
-    ];
-    views.forEach(v => document.getElementById(v).classList.add('hidden'));
-    document.getElementById(id).classList.remove('hidden');
-
-    const showTabs = ['userLoginView','registerView','adminLoginView'].includes(id);
-    document.getElementById('authTabs').classList.toggle('hidden', !showTabs);
-
-    if (id === 'paymentView') renderPaymentView();
+  function switchTab(tab) {
+    const isQr = tab === 'qr';
+    document.getElementById('qrTab').classList.toggle('hidden', !isQr);
+    document.getElementById('emiTab').classList.toggle('hidden', isQr);
+    document.getElementById('tabQrBtn').classList.toggle('active', isQr);
+    document.getElementById('tabEmiBtn').classList.toggle('active', !isQr);
   }
 
-  function switchAuthTab(viewId, tabId) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    showOnly(viewId);
+  function validateLoanInput() {
+    const input = document.getElementById('loanAcc');
+    input.value = input.value.replace(/\D/g, '').slice(0, 16);
+    const len = input.value.length;
+    document.getElementById('genQrBtn').disabled = len !== 16;
+    document.getElementById('accHint').textContent =
+      len === 16
+        ? 'Valid 16-digit account number ready.'
+        : `Entered ${len}/16 digits — numbers only, as printed on the loan statement.`;
   }
 
-  function setMsg(id, text, isOk = false) {
-    const el = document.getElementById(id);
-    el.textContent = text;
-    el.className = 'msg ' + (isOk ? 'ok' : 'err');
+  function generateQR() {
+    const acc = document.getElementById('loanAcc').value.trim();
+    const amt = document.getElementById('loanAmt').value.trim();
+    if (acc.length !== 16) return;
+
+    const upiId = `Indusloan${acc}@induspay`;
+    let upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('IndusInd Loan Repayment')}&cu=INR`;
+    if (amt && parseFloat(amt) > 0) {
+      upiUrl += `&am=${encodeURIComponent(parseFloat(amt).toFixed(2))}`;
+    }
+
+    const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUrl)}`;
+    document.getElementById('qrImage').src = qrApi;
+    document.getElementById('qrUpiText').textContent = upiId;
+    document.getElementById('qrAmtText').textContent =
+      amt && parseFloat(amt) > 0 ? `Amount: ₹${parseFloat(amt).toFixed(2)}` : 'Amount: Open (enter in UPI app)';
+    document.getElementById('qrResult').classList.remove('hidden');
   }
 
-  // Live Clock
-  function updateClock() {
-    document.getElementById('liveClock').textContent =
-      new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  function resetQR() {
+    document.getElementById('loanAcc').value = '';
+    document.getElementById('loanAmt').value = '';
+    document.getElementById('qrResult').classList.add('hidden');
+    validateLoanInput();
   }
-  updateClock();
-  setInterval(updateClock, 10000);
 
-  // Render Dynamic Plans on Payment Page
-  function renderPaymentView() {
-    const plans = getPlans();
-    const upi = getUpi();
-    document.getElementById('displayUpiId').textContent = upi.id;
-    document.getElementById('displayUpiName').textContent = upi.name;
+  function calculateEMI() {
+    const P = parseFloat(document.getElementById('principal').value);
+    const annualRate = parseFloat(document.getElementById('rate').value);
+    const N = parseInt(document.getElementById('tenure').value, 10);
+    const errEl = document.getElementById('emiErr');
 
-    const grid = document.getElementById('dynamicPlansGrid');
-    if (plans.length === 0) {
-      grid.innerHTML = `<p style="grid-column:span 2; font-size:12px; color:#fca5a5; text-align:center;">No plans added by Admin yet.</p>`;
-      selectedPlanLabel = '';
+    if (!P || P <= 0 || isNaN(annualRate) || annualRate < 0 || !N || N <= 0) {
+      errEl.textContent = 'Please enter valid principal, interest rate, and tenure.';
+      document.getElementById('emiResult').classList.add('hidden');
       return;
     }
+    errEl.textContent = '';
 
-    selectedPlanLabel = `${plans[0].price} / ${plans[0].duration}`;
-    grid.innerHTML = plans.map((p, i) => `
-      <div class="plan-card ${i === 0 ? 'selected' : ''}" id="dynPlan_${i}" onclick="selectDynamicPlan(${i})">
-        <b>${p.price}</b>
-        <small>${p.duration}</small>
-      </div>
-        `).join('');
-  }
-
-  function selectDynamicPlan(index) {
-    const plans = getPlans();
-    if (!plans[index]) return;
-    selectedPlanLabel = `${plans[index].price} / ${plans[index].duration}`;
-    document.querySelectorAll('#dynamicPlansGrid .plan-card').forEach(c => c.classList.remove('selected'));
-    const el = document.getElementById(`dynPlan_${index}`);
-    if (el) el.classList.add('selected');
-  }
-
-  // 1. Create Account
-  function createAccount() {
-    const name = document.getElementById('regName').value.trim();
-    const email = document.getElementById('regEmail').value.trim().toLowerCase();
-    const phone = document.getElementById('regPhone').value.trim();
-    const pass = document.getElementById('regPass').value;
-
-    if (!name || !email || !phone || !pass) return setMsg('regMsg', 'Please fill all fields.');
-    if (!email.includes('@')) return setMsg('regMsg', 'Enter a valid email address.');
-    if (phone.length < 10) return setMsg('regMsg', 'Enter a valid 10-digit mobile number.');
-    if (pass.length < 6) return setMsg('regMsg', 'Password must be at least 6 characters.');
-
-    const users = getUsers();
-    if (users.find(u => u.email === email)) {
-      return setMsg('regMsg', 'Account already exists! Please login.');
-    }
-
-    users.push({
-      name, email, phone, pass,
-      plan: '',
-      utr: '',
-      status: 'UNPAID',
-      createdAt: new Date().toLocaleString()
-    });
-    saveUsers(users);
-    currentUserEmail = email;
-    setMsg('regMsg', '');
-    showOnly('paymentView');
-  }
-
-  // 2. Submit Payment
-  function submitPayment() {
-    if (!selectedPlanLabel) return setMsg('payMsg', 'No plan available. Ask Admin to add a plan.');
-    const utr = document.getElementById('payUtr').value.trim();
-    if (utr.length < 6) return setMsg('payMsg', 'Please enter a valid UTR / Transaction ID.');
-
-    const users = getUsers();
-    const user = users.find(u => u.email === currentUserEmail);
-    if (!user) return showOnly('userLoginView');
-
-    user.plan = selectedPlanLabel;
-    user.utr = utr;
-    user.status = 'PENDING';
-    saveUsers(users);
-
-    renderPendingView(user);
-    showOnly('pendingView');
-  }
-
-  // 3. Pending / Approval View
-  function renderPendingView(user) {
-    const badge = document.getElementById('pendingBadge');
-    const text = document.getElementById('pendingText');
-    if (user.status === 'REJECTED') {
-      badge.textContent = 'REJECTED';
-      badge.className = 'badge badge-red';
-      text.textContent = 'Your payment/request was rejected by Admin. Contact support.';
+    let emi;
+    if (annualRate === 0) {
+      emi = P / N;
     } else {
-      badge.textContent = 'PENDING APPROVAL';
-      badge.className = 'badge badge-amber';
-      text.textContent = 'Your payment is submitted. Wait for Admin approval to unlock the emulator.';
-    }
-    document.getElementById('pendingDetails').innerHTML = `
-      <p><b style="color:#f8fafc">${user.name}</b> (${user.email})</p>
-      <p>Plan: <b style="color:#38bdf8">${user.plan}</b></p>
-      <p>UTR ID: <b style="color:#fbbf24">${user.utr || 'Not submitted'}</b></p>
-    `;
-  }
-
-  function checkApprovalStatus() {
-    const user = getUsers().find(u => u.email === currentUserEmail);
-    if (!user) return showOnly('userLoginView');
-    if (user.status === 'APPROVED') {
-      openUserDashboard(user);
-    } else {
-      renderPendingView(user);
-    }
-  }
-
-  // 4. User Login
-  function loginUser() {
-    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-    const pass = document.getElementById('loginPass').value;
-
-    const user = getUsers().find(u => u.email === email && u.pass === pass);
-    if (!user) return setMsg('loginMsg', 'Invalid email or password.');
-
-    currentUserEmail = user.email;
-    if (user.status === 'UNPAID') {
-      showOnly('paymentView');
-    } else if (user.status === 'PENDING' || user.status === 'REJECTED') {
-      renderPendingView(user);
-      showOnly('pendingView');
-    } else if (user.status === 'APPROVED') {
-      openUserDashboard(user);
-    }
-  }
-
-  function openUserDashboard(user) {
-    document.getElementById('dashUserName').textContent = user.name;
-    document.getElementById('dashUserPlan').textContent = 'Plan: ' + user.plan + ' • Verified';
-    showOnly('userDashboardView');
-  }
-
-  // 5. Admin Login & Panel
-  function loginAdmin() {
-    const email = document.getElementById('adminEmail').value.trim();
-    const pass = document.getElementById('adminPass').value;
-    if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-      const upi = getUpi();
-      document.getElementById('adminUpiId').value = upi.id;
-      document.getElementById('adminUpiName').value = upi.name;
-      renderAdminPlans();
-      renderAdminUsers();
-      showOnly('adminDashboardView');
-    } else {
-      setMsg('adminMsg', 'Invalid Admin credentials.');
-    }
-  }
-
-  // Admin: Manage Plans
-  function renderAdminPlans() {
-    const plans = getPlans();
-    const el = document.getElementById('adminPlansList');
-    if (plans.length === 0) {
-      el.innerHTML = `<p style="font-size:11.5px; color:#94a3b8; text-align:center;">No plans added yet.</p>`;
-      return;
-    }
-    el.innerHTML = plans.map((p, idx) => `
-      <div class="list-item" style="display:flex; justify-content:space-between; align-items:center; padding:9px 11px;">
-        <div>
-          <b style="font-size:13px; color:#38bdf8;">${p.price}</b>
-          <span style="font-size:11.5px; color:#cbd5e1;"> — ${p.duration}</span>
-        </div>
-        <button class="btn btn-stop btn-sm" onclick="deletePlan(${idx})">Delete</button>
-      </div>
-    `).join('');
-  }
-
-  function addPlan() {
-    const price = document.getElementById('newPlanPrice').value.trim();
-    const duration = document.getElementById('newPlanDuration').value.trim();
-    if (!price || !duration) return setMsg('planMsg', 'Enter both Price and Duration.');
-
-    const plans = getPlans();
-    plans.push({ price, duration });
-    savePlans(plans);
-
-    document.getElementById('newPlanPrice').value = '';
-    document.getElementById('newPlanDuration').value = '';
-    setMsg('planMsg', 'Plan added! Payment page updated.', true);
-    renderAdminPlans();
-  }
-
-  function deletePlan(idx) {
-    const plans = getPlans();
-    plans.splice(idx, 1);
-    savePlans(plans);
-    renderAdminPlans();
-  }
-
-  // Admin: UPI Settings
-  function saveUpiSettings() {
-    const id = document.getElementById('adminUpiId').value.trim();
-    const name = document.getElementById('adminUpiName').value.trim();
-    if (!id) return setMsg('upiMsg', 'Enter a valid UPI ID.');
-    saveUpi({ id, name: name || '(Aman Raj)' });
-    setMsg('upiMsg', 'UPI settings saved!', true);
-  }
-
-  // Admin: Manage Users
-  function renderAdminUsers() {
-    const users = getUsers();
-    const pendingCount = users.filter(u => u.status === 'PENDING').length;
-    const approvedCount = users.filter(u => u.status === 'APPROVED').length;
-    document.getElementById('adminStats').textContent =
-      `Total: ${users.length} • Pending: ${pendingCount} • Approved: ${approvedCount}`;
-
-    const listEl = document.getElementById('adminUsersList');
-    if (users.length === 0) {
-      listEl.innerHTML = `<p style="font-size:12px; color:#94a3b8; text-align:center;">No registered users yet.</p>`;
-      return;
+      const r = annualRate / 12 / 100;
+      emi = (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
     }
 
-    listEl.innerHTML = users.map((u, idx) => {
-      const bClass = u.status === 'APPROVED' ? 'badge' :
-                     u.status === 'PENDING' ? 'badge badge-amber' : 'badge badge-red';
-      return `
-        <div class="list-item">
-          <div class="list-item-head">
-            <b style="font-size:13px; color:#f8fafc;">${u.name}</b>
-            <span class="${bClass}">${u.status}</span>
-          </div>
-          <p>${u.email} • ${u.phone}</p>
-          <p>Plan: ${u.plan || 'N/A'} | UTR: <b style="color:#38bdf8">${u.utr || 'N/A'}</b></p>
-          <div class="item-actions">
-            <button class="btn btn-green btn-sm" onclick="updateUserStatus(${idx}, 'APPROVED')">Approve</button>
-            <button class="btn btn-stop btn-sm" onclick="updateUserStatus(${idx}, 'REJECTED')">Reject</button>
-            <button class="btn btn-outline btn-sm" onclick="deleteUser(${idx})">Delete</button>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
+    const total = emi * N;
+    const interest = total - P;
 
-  function updateUserStatus(idx, status) {
-    const users = getUsers();
-    if (users[idx]) {
-      users[idx].status = status;
-      saveUsers(users);
-      renderAdminUsers();
-    }
+    const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    document.getElementById('resEmi').textContent = fmt(emi);
+    document.getElementById('resPrincipal').textContent = fmt(P);
+    document.getElementById('resInterest').textContent = fmt(interest);
+    document.getElementById('resTotal').textContent = fmt(total);
+    document.getElementById('emiResult').classList.remove('hidden');
   }
-
-  function deleteUser(idx) {
-    const users = getUsers();
-    users.splice(idx, 1);
-    saveUsers(users);
-    renderAdminUsers();
-  }
-
-  function logout() {
-    currentUserEmail = null;
-    document.getElementById('loginPass').value = '';
-    document.getElementById('adminPass').value = '';
-    switchAuthTab('userLoginView', 'tabUserLogin');
-  }
-
-  // Native Android Bridge
-  function launchGame(pkg) {
-    if (window.AndroidBridge && window.AndroidBridge.launchGame) {
-      window.AndroidBridge.launchGame(pkg);
-    } else {
-      alert('Launching ' + pkg + ' (Native bridge active inside APK)');
-    }
-  }
-  function stopOverlay() {
-    if (window.AndroidBridge && window.AndroidBridge.stopOverlay) {
-      window.AndroidBridge.stopOverlay();
-    }
-  }
-
-  // Animated Weather Rain Particles
-  const canvas = document.getElementById('weatherCanvas');
-  const ctx = canvas.getContext('2d');
-  let w, h, drops = [];
-  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-  window.addEventListener('resize', resize);
-  resize();
-
-  for (let i = 0; i < 65; i++) {
-    drops.push({
-      x: Math.random() * w, y: Math.random() * h,
-      len: Math.random() * 16 + 8, speed: Math.random() * 4 + 2.5,
-      alpha: Math.random() * 0.35 + 0.1
-    });
-  }
-  function animateWeather() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.lineWidth = 1.1;
-    for (let d of drops) {
-      ctx.strokeStyle = `rgba(125, 211, 252, ${d.alpha})`;
-      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + d.len); ctx.stroke();
-      d.y += d.speed; d.x -= 0.4;
-      if (d.y > h) { d.y = -20; d.x = Math.random() * (w + 40); }
-      if (d.x < -10) d.x = w + 10;
-    }
-    requestAnimationFrame(animateWeather);
-  }
-  animateWeather();
 </script>
 </body>
 </html>
