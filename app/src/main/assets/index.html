@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>Aman PC Emulator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #050b18 0%, #0a1930 45%, #112d4e 100%);
+    color: #f8fafc;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated Weather Canvas Background (Clouds, Rain & Ambient Glow) */
+  #weatherCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .aurora {
+    position: fixed;
+    top: -120px;
+    left: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(34,211,238,0.28), transparent 70%);
+    filter: blur(40px);
+    animation: drift 10s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+  .aurora2 {
+    position: fixed;
+    bottom: -100px;
+    right: -60px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(16,185,129,0.22), transparent 70%);
+    filter: blur(45px);
+    animation: drift 13s ease-in-out infinite alternate-reverse;
+    z-index: 0;
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(50px, 35px) scale(1.15); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    padding: 20px 16px 32px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Top Weather + Status Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 18px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #22d3ee, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  .weather-pill {
+    text-align: right;
+    font-size: 11px;
+    color: #e2e8f0;
+  }
+  .weather-pill span {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #38bdf8;
+  }
+
+  /* Glass Cards */
+  .card {
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .badge {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+
+  /* Inputs & Buttons */
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(2, 6, 23, 0.65);
+    color: #f8fafc;
+    font-size: 13px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  input:focus { border-color: #22d3ee; }
+
+  .btn {
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .btn:active { transform: scale(0.97); opacity: 0.9; }
+  .btn-primary {
+    background: linear-gradient(135deg, #06b6d4, #2563eb);
+    color: #fff;
+    justify-content: center;
+  }
+  .btn-bgmi { background: linear-gradient(135deg, #06b6d4, #0891b2); color: #021319; }
+  .btn-ffmax { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; }
+  .btn-ffi { background: linear-gradient(135deg, #f59e0b, #d97706); color: #271502; }
+  .btn-stop { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fca5a5; justify-content: center; margin-top: 6px; margin-bottom: 0; }
+
+  /* Keymap Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    color: #67e8f9;
+    font-weight: 600;
+  }
+
+  .hidden { display: none; }
+  .msg { font-size: 12px; color: #fca5a5; text-align: center; margin-top: 6px; }
+  .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 12px; }
+</style>
+</head>
+<body>
+<canvas id="weatherCanvas"></canvas>
+<div class="aurora"></div>
+<div class="aurora2"></div>
+
+<div class="container">
+  <!-- Header -->
+  <div class="top-bar">
+    <div class="brand">
+      <h1>AMAN PC EMULATOR</h1>
+      <p>Native Keymap Engine • v2.0</p>
+    </div>
+    <div class="weather-pill">
+      <span id="liveClock">--:--</span>
+      Night Breeze • Ready
+    </div>
+  </div>
+
+  <!-- Login Card -->
+  <div id="loginView" class="card">
+    <div class="card-title">
+      ADMIN / USER ACCESS
+      <span class="badge">LOCKED</span>
+    </div>
+    <input type="email" id="emailInput" placeholder="Enter Email" value="amanrajtstijs@gmail.com" />
+    <input type="password" id="passInput" placeholder="Enter Password" />
+    <button class="btn btn-primary" onclick="doLogin()">UNLOCK EMULATOR</button>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="dashboardView" class="hidden">
+    <div class="card">
+      <div class="card-title">
+        GAME LAUNCHER
+        <span class="badge">OVERLAY ON</span>
+      </div>
+      <button class="btn btn-bgmi" onclick="launchGame('com.pubg.imobile')">
+        <span>BGMI / PUBG Mobile</span><span>PLAY →</span>
+      </button>
+      <button class="btn btn-ffmax" onclick="launchGame('com.dts.freefiremax')">
+        <span>Free Fire MAX</span><span>PLAY →</span>
+      </button>
+      <button class="btn btn-ffi" onclick="launchGame('com.garena.game.ffi')">
+        <span>Free Fire India</span><span>PLAY →</span>
+      </button>
+      <button class="btn btn-stop" onclick="stopOverlay()">
+        STOP FLOATING KEYMAP OVERLAY
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        PC KEYMAP PROFILE
+        <span class="badge">ACTIVE</span>
+      </div>
+      <div class="chips">
+        <div class="chip">W A S D • Move</div>
+        <div class="chip">LMB • Fire</div>
+        <div class="chip">RMB • Scope</div>
+        <div class="chip">Space • Jump</div>
+        <div class="chip">C • Crouch</div>
+        <div class="chip">Z • Prone</div>
+        <div class="chip">R • Reload</div>
+      </div>
+    </div>
+
+    <button class="btn btn-stop" style="border-color: rgba(148,163,184,0.3); color:#cbd5e1; background:rgba(15,23,42,0.5);" onclick="doLogout()">
+      LOGOUT
+    </button>
+  </div>
+
+  <div class="footer">Aman Raj • Native Android Cloud Build</div>
+</div>
+
+<script>
+  // Live Clock
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('liveClock').textContent =
+      now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  // Admin Auth
+  function doLogin() {
+    const email = document.getElementById('emailInput').value.trim();
+    const pass = document.getElementById('passInput').value;
+    const msg = document.getElementById('loginMsg');
+    if (email === 'amanrajtstijs@gmail.com' && pass === 'Aman@2026#') {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      msg.textContent = '';
+    } else {
+      msg.textContent = 'Invalid email or password.';
+    }
+  }
+  function doLogout() {
+    document.getElementById('dashboardView').classList.add('hidden');
+    document.getElementById('loginView').classList.remove('hidden');
+    document.getElementById('passInput').value = '';
+  }
+
+  // Native Android Bridge calls
+  function launchGame(pkg) {
+    if (window.AndroidBridge && window.AndroidBridge.launchGame) {
+      window.AndroidBridge.launchGame(pkg);
+    } else {
+      alert('Launching ' + pkg + ' (Native bridge active inside APK)');
+    }
+  }
+  function stopOverlay() {
+    if (window.AndroidBridge && window.AndroidBridge.stopOverlay) {
+      window.AndroidBridge.stopOverlay();
+    }
+  }
+
+  // Animated Weather Rain / Breeze Particles
+  const canvas = document.getElementById('weatherCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, drops = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (let i = 0; i < 65; i++) {
+    drops.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      len: Math.random() * 16 + 8,
+      speed: Math.random() * 4 + 2.5,
+      alpha: Math.random() * 0.35 + 0.1
+    });
+  }
+
+  function animateWeather() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineWidth = 1.1;
+    for (let d of drops) {
+      ctx.strokeStyle = `rgba(125, 211, 252, ${d.alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - 2, d.y + d.len);
+      ctx.stroke();
+      d.y += d.speed;
+      d.x -= 0.4;
+      if (d.y > h) { d.y = -20; d.x = Math.random() * (w + 40); }
+      if (d.x < -10) d.x = w + 10;
+    }
+    requestAnimationFrame(animateWeather);
+  }
+  animateWeather();
+</script>
+</body>
+</html>
