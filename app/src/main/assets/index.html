@@ -116,7 +116,6 @@
   .hidden { display: none !important; }
   .err-msg { color: #dc2626; font-size: 12px; margin-top: 6px; text-align: center; }
 
-  /* Print / Save as PDF CSS */
   @media print {
     body { background: #ffffff; }
     .app-bar, .hero-header, .tab-bar, .no-print, .safety-banner { display: none !important; }
@@ -186,7 +185,7 @@
     <!-- TAB 2: WEEKLY CALCULATOR -->
     <div id="calcTab" class="card hidden">
       <div class="card-title">📅 Weekly Loan Calculator</div>
-      <p class="card-desc">Insurance, Total Interest aur Interest % nikalne ke liye details dalein.</p>
+      <p class="card-desc">Insurance, Total Interest aur Interest % nikalne ke liye details dalein — seedha Loan Card bana sakte hain.</p>
 
       <div class="row-2">
         <div class="form-group">
@@ -225,6 +224,8 @@
         <div class="calc-row"><span>Total Repayment</span><strong id="resTotalPay">₹0</strong></div>
         <div class="calc-row"><span>Total Interest (Byaj)</span><strong id="resInterestAmt" style="color:#7c182f;">₹0</strong></div>
         <div class="calc-row"><span>Annual Flat %</span><strong id="resAnnualPct">0% / yr</strong></div>
+
+        <button class="btn-download" onclick="sendCalcToLoanCard()">📄 Iss Calculation ka Loan Card Banayein →</button>
       </div>
     </div>
 
@@ -232,7 +233,7 @@
     <div id="cardTab" class="card hidden">
       <div class="no-print">
         <div class="card-title">📄 Member Loan Card (PDF)</div>
-        <p class="card-desc">पुनर्भुगतान की समय-सारणी banane ke liye member ki details bharein aur PDF save/print karein.</p>
+        <p class="card-desc">Weekly Calc se data automatically bhar jayega — member details daal kar PDF print/save karein.</p>
 
         <div class="row-2">
           <div class="form-group">
@@ -303,7 +304,7 @@
         <div class="row-2">
           <div class="form-group">
             <label for="lcFee">प्रोसेसिंग शुल्क (₹)</label>
-            <input type="number" id="lcFee" placeholder="e.g. 411" />
+            <input type="number" id="lcFee" placeholder="e.g. 0" />
           </div>
           <div class="form-group">
             <label for="lcEmi">साप्ताहिक किस्त (EMI ₹)</label>
@@ -368,6 +369,7 @@
 
 <script>
   let currentQrUrl = '', currentAcc = '', currentAmt = '';
+  let lastCalcData = null;
 
   function switchTab(tab) {
     document.getElementById('qrTab').classList.toggle('hidden', tab !== 'qr');
@@ -438,6 +440,9 @@
     document.getElementById('calcErr').textContent = '';
     const ins = passAmt - gotAmt, tot = weeklyAmt * weeks, intr = tot - passAmt;
     const pct = (intr / passAmt) * 100, annPct = pct / (weeks / 52);
+
+    lastCalcData = { passAmt, gotAmt, ins, weeklyAmt, weeks, annPct: annPct.toFixed(2) };
+
     const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
     document.getElementById('resInsurance').textContent = fmt(ins);
     document.getElementById('resRate').textContent = pct.toFixed(1) + '%';
@@ -448,6 +453,19 @@
     document.getElementById('resInterestAmt').textContent = fmt(intr);
     document.getElementById('resAnnualPct').textContent = annPct.toFixed(2) + '% / yr';
     document.getElementById('calcResult').classList.remove('hidden');
+  }
+
+  // Send Weekly Calculator data directly to Loan Card tab & auto-generate preview
+  function sendCalcToLoanCard() {
+    if (!lastCalcData) return;
+    document.getElementById('lcAmt').value = lastCalcData.passAmt;
+    document.getElementById('lcNetAmt').value = lastCalcData.gotAmt;
+    document.getElementById('lcIns').value = lastCalcData.ins;
+    document.getElementById('lcEmi').value = lastCalcData.weeklyAmt;
+    document.getElementById('lcWeeks').value = lastCalcData.weeks;
+    document.getElementById('lcRate').value = lastCalcData.annPct;
+    switchTab('card');
+    generateLoanCard();
   }
 
   function generateLoanCard() {
@@ -479,7 +497,6 @@
     document.getElementById('outFee').textContent = `₹${fee}`;
     document.getElementById('outUpi').textContent = acc.length >= 10 ? `Indusloan${acc}@induspay` : '-';
 
-    // Weekly reducing balance schedule
     const r = rate / 52 / 100;
     if (!emi && amt > 0 && weeks > 0) {
       emi = r > 0 ? Math.round((amt * r * Math.pow(1 + r, weeks)) / (Math.pow(1 + r, weeks) - 1)) : Math.round(amt / weeks);
